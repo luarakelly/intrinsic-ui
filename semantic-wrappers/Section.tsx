@@ -1,19 +1,16 @@
-import { Stack, StackProps } from "../primitives/layout/Stack";
+import { Grid, GridProps } from "../primitives/layout/Grid";
 
-export type SectionProps = StackProps;
+export type SectionProps = GridProps;
 
 export function Section({
   className,
   ...props
 }: SectionProps) {
   return (
-    <Stack
+    <Grid
       as="section"
       fullWidth
-      className={
-        [className,]
-        .filter(Boolean)
-        .join(" ")}
+      className={className}
       {...props}
     />
   );
