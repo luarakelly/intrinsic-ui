@@ -1,6 +1,15 @@
-# ui-lib
+# intrinsic-ui
 
-A headless, responsive-by-construction React UI library built around structure and composition.
+**Headless React layout primitives that are responsive by construction.**
+No breakpoint props, no `isMobile`, no mobile variants: layouts adapt because of how they
+are built.
+
+```sh
+pnpm add @luarakelly/intrinsic-ui
+# or: npm install @luarakelly/intrinsic-ui
+```
+
+Requires React 18.2 or 19.
 
 ---
 
@@ -8,93 +17,170 @@ A headless, responsive-by-construction React UI library built around structure a
 
 > Components should not know about screen sizes.
 
-Responsiveness is achieved through intrinsic layouts, flex wrapping, grid wrapping, min-width constraints, and fluid spacing tokens — not breakpoint props, viewport detection, or mobile variants.
+Responsiveness comes from **intrinsic layout**: flex wrapping, grid auto-fit, `min-width`
+constraints and fluid (`clamp()`) spacing tokens. It does not come from viewport detection or
+conditional rendering. The library is **headless**: it decides structure and spacing, and your
+app decides colours, fonts and look.
+
+---
+
+## Quick start
+
+Load the styles once, at your app's entry or root layout:
+
+```ts
+import "@luarakelly/intrinsic-ui/styles.css";
+```
+
+Then compose:
+
+```tsx
+import { Section, Stack, Text, Collection, Card, Button } from "@luarakelly/intrinsic-ui";
+
+export function Posts({ posts }) {
+  return (
+    <Section gap="6">
+      <Stack gap="2">
+        <Text as="h2">Latest posts</Text>
+        <Text as="p">Cards wrap to fit the space, with no breakpoints.</Text>
+      </Stack>
+
+      {/* renders a <ul>; every child is wrapped in an <li> */}
+      <Collection minColumnWidth="18rem" gap="4">
+        {posts.map((post) => (
+          <Card key={post.slug} gap="3">
+            <Text as="h3">{post.title}</Text>
+            <Button as="a" href={`/blog/${post.slug}`}>Read</Button>
+          </Card>
+        ))}
+      </Collection>
+    </Section>
+  );
+}
+```
+
+`gap` and `minWidth` accept a scale token from `"0"` to `"9"`, which maps to fluid `--space-*`
+variables, or any CSS length.
+
+### Styles
+
+| Import | Contains |
+| :-- | :-- |
+| `@luarakelly/intrinsic-ui/styles.css` | Everything: tokens, utilities and the reset |
+| `@luarakelly/intrinsic-ui/css/foundation/spacing.css` | Single files, if you want only some of it (for example, to skip the reset) |
+
+The tokens are plain CSS custom properties (`--space-*`, typography, sizing, motion and z-index
+scales), so you can override any of them in your own stylesheet.
 
 ---
 
 ## Architecture
 
 ```
-css-tokens → primitives → semantic-wrappers → patterns
+css tokens → primitives → semantic wrappers → patterns
 ```
 
-Each layer only imports from the layer below it. This keeps every layer substitutable and the
-system extensible by addition rather than modification.
+Each layer imports only from the layer below it. That keeps every layer replaceable and lets the
+system grow by addition rather than modification.
 
----
+### Primitives
 
-## Layer 1 — CSS Tokens
-
-Contains all design scales.
-
-Examples:
-
-```txt
-spacing.css
-typography.css
-breakpoints.css
-```
-
-## Layer 2 — Primitives
-
-Foundational building blocks. They know nothing about application logic or visual style.
+The foundational building blocks. They know nothing about application logic or visual style.
+Most accept an `as` prop for polymorphism.
 
 | Primitive | Purpose |
-|---|---|
-| `Stack` | Sequential one-dimensional layout |
-| `Grid` | Two-dimensional layout |
-| `Text` | Semantic typography |
-| `Button` | Actions and anchor mode via `as` prop |
-| `Input` | Form inputs |
+| :-- | :-- |
+| `Stack` | Sequential one-dimensional layout (wraps by default) |
+| `Flex` | Lower-level flexbox primitive under `Stack` |
+| `Grid` | Two-dimensional layout; `minColumnWidth` gives auto-fit columns |
+| `Container` | Width-constrained content area |
+| `Text` | Semantic typography (`span`, `p`, `h1`–`h6`, …) with `truncate` |
+| `Button` | Action, or link with `as="a"`; defaults to `type="button"` |
+| `Input` | Form input |
+| `Image` | Image |
+| `Loader`, `ProgressBar`, `Empty`, `ErrorState`, `Success`, `Toast` | Feedback states |
 
-All primitives accept an `as` prop for polymorphism.
+### Slots
 
----
+Alignment helpers built on `Stack`: `Left`, `Center`, `Right`, `ColumnTop`, `ColumnCenter` and
+`ColumnBottom`.
 
-## Layer 3 — Semantic Wrappers
+### Semantic wrappers
 
-Meaningful names for common layout patterns, all extending `Stack` or `Grid` internally. Layout props work consistently across all of them.
+Meaningful names for common layout patterns. Each one extends `Stack` or `Grid`, so the layout
+props work the same across all of them.
 
 | Wrapper | Purpose |
-|---|---|
-| `Section` | Logical page area, supports `responsiveColumns` |
-| `Card` | Content container |
-| `Aside` | Supporting content: filters, search, metadata |
+| :-- | :-- |
+| `AppShell`, `PageShell` | Page-level frames |
+| `Header`, `Footer`, `Hero` | Page regions |
+| `Section` | A logical page area (supports `responsiveColumns`) |
 | `Article` | Long-form content |
+| `Aside` | Supporting content: filters, search, metadata |
+| `Card` | Content container |
+| `Collection` | A grid rendered as a valid `<ul>` |
 | `List` | Sequential items |
-| `Steps` | Ordered process or timeline |
-| `Header` / `Footer` | Page shell |
 | `Navigation` | Link groups |
+| `Steps` | An ordered process or timeline |
+
+### Patterns
+
+The only layer that may own state.
+
+- **Static:** `StepItem`, a single step in a timeline or roadmap
+- **Interactive:** `Dropdown` (handles click-outside and Escape), `FloatingCore`, `Pagination`
+- **Hooks:**
+  - `useSearch`: fuzzy search over a keyed dataset
+  - `useFilter`: multi-key tag filtering in `and` / `or` mode
+  - `useSort`: sort by field and direction
+  - `usePagination`: page slicing and navigation state
+  - `useFetch`: data fetching with loading and error state
+  - `useToggle`, `useClickOutside`, `useEscapeKey`, `useFloatingPosition`
 
 ---
 
-## Layer 4 — Patterns
+## Golden rules
 
-The only layer that may own state. Combines primitives and semantic wrappers into reusable
-solutions for recurring problems.
-
-**Static**
-- `StepItem` — single step in a timeline or roadmap
-
-**Interactive**
-- `Dropdown` — floating content with click-outside and escape handling
-- `Pagination` — page navigation
-
-**Hooks**
-- `useSearch` — fuzzy search over a keyed dataset
-- `useFilter` — multi-key tag filtering with `and` / `or` modes
-- `usePagination` — page slicing and navigation state
-- `useSort` — sort by field and direction
-- `useFetch` — data fetching with loading and error state
-- `useToggle` — boolean toggle
-
----
-
-## Golden Rules
-
-- `Stack` by default. `Grid` only for collections.
+- Use `Stack` by default, and `Grid` only for collections.
 - No `isMobile`, no breakpoint props, no layout switching.
 - Each layer imports only from the layer below it.
-- Responsive behavior must emerge from layout, never from conditional rendering.
+- Responsive behaviour emerges from layout, never from conditional rendering.
 
-## More updates soon
+---
+
+## Frameworks
+
+- **Astro, Vite, Remix:** import the CSS once and use the components.
+- **Next.js (app router):** the bundle is marked `"use client"`, so you can import components
+  directly into Server Components.
+
+---
+
+## Development
+
+```sh
+pnpm install
+pnpm check      # lint, typecheck, tests and build
+pnpm dev        # rebuild on change
+```
+
+To try local changes in another project without publishing:
+
+```sh
+# in this repo
+pnpm build && pnpm link --global
+# in the other project
+pnpm link --global @luarakelly/intrinsic-ui
+```
+
+### Releasing
+
+1. Update `version` in `package.json` and add an entry to `CHANGELOG.md`.
+2. Commit, then tag and push: `git tag v0.2.0 && git push --follow-tags`.
+3. The **Release** workflow runs the checks and publishes to npm with provenance.
+
+---
+
+## License
+
+[MIT](./LICENSE)
