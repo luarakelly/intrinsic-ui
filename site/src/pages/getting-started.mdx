@@ -66,7 +66,17 @@ A few primitives, like the feedback states, read colour variables that your app 
 - **Next.js app router:** the bundle starts with `"use client"`, so you can import components into
   Server Components directly.
 - **Astro:** components render to static HTML with no JavaScript unless you add a `client:*`
-  directive. This site is built that way: layout components ship zero JS.
+  directive. This site is built that way: layout components ship zero JS. One catch: Astro passes
+  children to a React component as **one** pre-rendered block. Most components don't mind, but
+  `Collection` (which wraps each child in an `<li>`) and `Steps` (which numbers its children) need
+  to see each child separately. Render them from a `.tsx` component, not inline in `.astro`:
+
+  ```astro
+  ---
+  import PostGrid from "../components/PostGrid"; // a .tsx file that renders <Collection>
+  ---
+  <PostGrid posts={posts} />
+  ```
 - **TypeScript:** types ship with the package. Every component's props are exported as
   `ComponentNameProps`.
 

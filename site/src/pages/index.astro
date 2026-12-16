@@ -1,41 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Example from "../components/Example.astro";
-import { Button, Card, Collection, Container, Hero, Section, Stack, Text } from "@luarakelly/intrinsic-ui";
+import { Button, Container, Hero, Section, Stack, Text } from "@luarakelly/intrinsic-ui";
 import { GITHUB, releaseUrl, url } from "../lib/url";
 import pkg from "../../../package.json";
 
+import Features from "../components/home/Features";
 import CardGrid from "../demos/CardGrid";
 import cardGridCode from "../demos/CardGrid.tsx?raw";
 import SidebarLayout from "../demos/SidebarLayout";
 import sidebarCode from "../demos/SidebarLayout.tsx?raw";
-
-const features = [
-  {
-    title: "No breakpoints",
-    text: "Layouts respond to the space they get, not the screen. The same component works in a sidebar, a modal or a full page.",
-  },
-  {
-    title: "Headless",
-    text: "Structure and spacing only. Colours, fonts and look stay in your app: Tailwind, CSS modules, plain CSS.",
-  },
-  {
-    title: "Fluid tokens",
-    text: "Spacing and type scales use clamp(), so they grow with the viewport smoothly instead of jumping.",
-  },
-  {
-    title: "Layered",
-    text: "Tokens → primitives → semantic wrappers → patterns. Each layer only uses the one below it.",
-  },
-  {
-    title: "Semantic HTML",
-    text: "Section renders <section>, Collection a valid <ul>, Steps an <ol>. Accessible by default.",
-  },
-  {
-    title: "Typed and small",
-    text: "TypeScript first, React 18 and 19, ESM, about 30 KB before minification, no runtime dependencies.",
-  },
-];
 ---
 
 <BaseLayout>
@@ -61,17 +35,11 @@ const features = [
       </Hero>
 
       <Section gap="5" aria-labelledby="why">
-        <Text as="h2" id="why" className="section-title">Why intrinsic?</Text>
-        <Collection minColumnWidth="16rem" gap="4">
-          {
-            features.map((feature) => (
-              <Card className="card feature" gap="2" fullHeight>
-                <Text as="h3">{feature.title}</Text>
-                <Text as="p" className="muted">{feature.text}</Text>
-              </Card>
-            ))
-          }
-        </Collection>
+        <Stack gap="2">
+          <Text as="h2" id="why" className="section-title">Why intrinsic?</Text>
+          <Text as="p" className="muted">Six ideas the whole library is built on.</Text>
+        </Stack>
+        <Features />
       </Section>
 
       <Section gap="4" aria-labelledby="try">

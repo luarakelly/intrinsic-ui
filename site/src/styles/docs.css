@@ -451,7 +451,37 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1rem; height: 1rem;
 
 .install::before { content: "$"; color: var(--foreground-muted); }
 
+.feature {
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-solid);
+  transition: border-color var(--duration-normal) var(--ease-standard),
+    transform var(--duration-normal) var(--ease-standard);
+}
+
+.feature:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  transform: translateY(-2px);
+}
+
 .feature h3 { font-size: var(--text-md); }
+
+.feature p { font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+
+.feature-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature, .feature:hover { transition: none; transform: none; }
+}
 
 .section-title {
   font-size: var(--text-2xl);

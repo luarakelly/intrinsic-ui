@@ -4,8 +4,18 @@
 No breakpoint props, no `isMobile`, no mobile variants: layouts adapt because of how they
 are built.
 
-**[Documentation and live examples](https://luarakelly.github.io/intrinsic-ui/)** ·
-**[Playground](https://luarakelly.github.io/intrinsic-ui/playground)**
+## 🌐 Live site: [luarakelly.github.io/intrinsic-ui](https://luarakelly.github.io/intrinsic-ui/)
+
+See the library in action before you install it:
+
+- **[Documentation](https://luarakelly.github.io/intrinsic-ui/getting-started)**: every
+  component with live examples in frames you can resize, plus the code for each one.
+- **[Playground](https://luarakelly.github.io/intrinsic-ui/playground)**: build a layout, drag it
+  from phone to desktop width, and copy the JSX.
+
+The site itself is built with intrinsic-ui.
+
+## Install
 
 Install a release straight from GitHub:
 
