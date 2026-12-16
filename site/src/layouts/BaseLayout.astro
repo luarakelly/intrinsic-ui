@@ -1,0 +1,58 @@
+---
+import "@luarakelly/intrinsic-ui/styles.css";
+import "../styles/docs.css";
+
+import { Header, Navigation, Stack } from "@luarakelly/intrinsic-ui";
+import { GITHUB, url } from "../lib/url";
+import pkg from "../../../package.json";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Headless React layout primitives that are responsive by construction: no breakpoint props, no isMobile.",
+} = Astro.props;
+
+const fullTitle = title ? `${title} · intrinsic-ui` : "intrinsic-ui: responsive by construction";
+const path = Astro.url.pathname.replace(/\/$/, "");
+const isCurrent = (href: string) => path === url(href).replace(/\/$/, "");
+const isDocs = !isCurrent("/") && !isCurrent("/playground");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <Header className="site-header" direction="row" align="center" justify="space-between" gap="4">
+      <a class="brand" href={url("/")}>
+        <img src={url("/favicon.svg")} alt="" />
+        intrinsic-ui
+        <span class="version">v{pkg.version}</span>
+      </a>
+      <Navigation className="top-nav" gap="5" aria-label="Main">
+        <a href={url("/getting-started")} aria-current={isDocs ? "page" : undefined}>Docs</a>
+        <a href={url("/playground")} aria-current={isCurrent("/playground") ? "page" : undefined}>Playground</a>
+        <a href={GITHUB}>GitHub</a>
+      </Navigation>
+    </Header>
+
+    <slot />
+
+    <Stack as="footer" className="site-footer" direction="row" justify="space-between" gap="3">
+      <span>MIT licensed · built with intrinsic-ui itself</span>
+      <a href={GITHUB}>github.com/luarakelly/intrinsic-ui</a>
+    </Stack>
+  </body>
+</html>

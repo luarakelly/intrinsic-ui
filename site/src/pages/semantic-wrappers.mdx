@@ -1,0 +1,97 @@
+---
+layout: ../layouts/DocsLayout.astro
+title: Semantic wrappers
+description: Meaningful names for common layouts, each rendering the right HTML element.
+---
+import Example from "../components/Example.astro";
+import SectionDemo from "../demos/SectionDemo";
+import sectionCode from "../demos/SectionDemo.tsx?raw";
+import HeroDemo from "../demos/HeroDemo";
+import heroCode from "../demos/HeroDemo.tsx?raw";
+import NavigationDemo from "../demos/NavigationDemo";
+import navCode from "../demos/NavigationDemo.tsx?raw";
+import StepsDemo from "../demos/StepsDemo";
+import stepsCode from "../demos/StepsDemo.tsx?raw";
+import StepsRow from "../demos/StepsRow";
+import stepsRowCode from "../demos/StepsRow.tsx?raw";
+import SidebarLayout from "../demos/SidebarLayout";
+import sidebarCode from "../demos/SidebarLayout.tsx?raw";
+
+Every wrapper extends `Stack` or `Grid`, so it accepts all of that primitive's props. What it adds
+is a **name** that says what the block is, and the **right element** for accessibility.
+
+| Wrapper | Built on | Element | Defaults |
+| --- | --- | --- | --- |
+| `Section` | Grid | `<section>` | `fullWidth` |
+| `Collection` | Grid | `<ul>`, items in `<li>` | `minColumnWidth="18rem"`, `gap="4"` |
+| `Hero` | Grid | `<header>` | `minColumnWidth="20rem"`, `alignItems="center"`, `gap="8"` |
+| `PageShell` | Grid | `<main>` | `gap="7"` |
+| `AppShell` | Grid | `<body>` | `rows="auto 1fr auto"`, `fullHeight` |
+| `Card` | Stack | `<article>` | `overflow: hidden` |
+| `Article` | Stack | `<article>` | |
+| `Aside` | Stack | `<aside>` | `sticky` prop |
+| `Header` | Stack | `<header>` | `fullWidth`, `sticky` prop |
+| `Footer` | Stack | `<footer>` | |
+| `List` | Stack | `<ul>` | `gap="4"` |
+| `Navigation` | Stack | `<nav>` | `direction="row"`, `align="center"`, `gap="4"` |
+| `Steps` | Stack | `<ol>` | `gap="0"`, connects `StepItem`s |
+
+## Section and Collection
+
+A `Section` is a full-width grid for a page area. A `Collection` is an auto-fit grid rendered as a
+real list: every child is wrapped in an `<li>` (unless it already is one), so screen readers
+announce the item count.
+
+<Example code={sectionCode}>
+  <SectionDemo />
+</Example>
+
+## Hero
+
+An auto-fit grid for the top of a page: side by side when there is room, stacked when not.
+
+<Example code={heroCode}>
+  <HeroDemo />
+</Example>
+
+## Header and Navigation
+
+<Example code={navCode}>
+  <NavigationDemo />
+</Example>
+
+`Header` and `Aside` accept **`sticky`**: they stick to the top of the scroll container
+(`position: sticky; top: 0; z-index: var(--z-sticky)`).
+
+## Aside and Article
+
+The sidebar layout from [Concepts](/intrinsic-ui/concepts), with the semantic elements:
+
+<Example code={sidebarCode}>
+  <SidebarLayout />
+</Example>
+
+## Steps
+
+`Steps` renders an ordered list and passes `direction` and `isLast` to each `StepItem`, which
+draws the connecting line. Put anything in `label`: a number, an icon, a check mark.
+
+<Example code={stepsCode}>
+  <StepsDemo />
+</Example>
+
+<Example code={stepsRowCode}>
+  <StepsRow />
+</Example>
+
+| Prop | On | Type | |
+| --- | --- | --- | --- |
+| `direction` | `Steps` | `"row" \| "column"` | default `"column"` |
+| `connector` | `Steps` / `StepItem` | `ReactNode` | replaces the default line |
+| `connectorClassName` | `Steps` / `StepItem` | `string` | style the default line (e.g. `line-dashed`) |
+| `label` | `StepItem` | `ReactNode` | the marker |
+
+## Shells
+
+`AppShell` (renders `<body>`, rows `auto 1fr auto`) and `PageShell` (renders `<main>`) frame a
+whole app or page. Use them in your root layout rather than inside other components.

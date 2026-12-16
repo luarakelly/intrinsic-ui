@@ -31,7 +31,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Use React ${{ matrix.react }}
         if: matrix.react != '19'
-        run: pnpm add -D react@${{ matrix.react }} react-dom@${{ matrix.react }} @types/react@${{ matrix.react }} @types/react-dom@${{ matrix.react }}
+        run: pnpm add -Dw react@${{ matrix.react }} react-dom@${{ matrix.react }} @types/react@${{ matrix.react }} @types/react-dom@${{ matrix.react }}
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test

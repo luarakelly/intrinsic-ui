@@ -1,0 +1,65 @@
+---
+layout: ../layouts/DocsLayout.astro
+title: Patterns
+description: The only layer that holds state. Reusable answers to recurring UI problems.
+---
+import Example from "../components/Example.astro";
+import DropdownDemo from "../demos/DropdownDemo";
+import dropdownCode from "../demos/DropdownDemo.tsx?raw";
+import PaginationDemo from "../demos/PaginationDemo";
+import paginationCode from "../demos/PaginationDemo.tsx?raw";
+
+Patterns combine primitives and wrappers, and may hold state. Like everything else, they bring no
+visual style: you style the trigger, the menu and the buttons.
+
+## Dropdown
+
+Click the trigger to open; it closes on a click outside or the Escape key. The content is placed
+under the trigger, aligned left or right.
+
+<Example code={dropdownCode}>
+  <DropdownDemo client:visible />
+</Example>
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `trigger` | `ReactNode` | | the element that opens it |
+| `content` | `ReactNode` | | the menu |
+| `align` | `"left" \| "right"` | `"left"` | |
+| `open`, `onOpenChange` | `boolean`, `(open) => void` | | controlled mode |
+| `defaultOpen` | `boolean` | `false` | uncontrolled initial state |
+| `minWidth` | token or CSS length | `"6rem"` | of the content |
+| `className`, `contentClassName`, `style`, `contentStyle` | | | |
+
+### FloatingCore
+
+`Dropdown` is built on `FloatingCore`, which you can use directly for tooltips and popovers:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `triggerMode` | `"click" \| "hover" \| "manual"` | `"click"` |
+| `placement` | `"bottom-start" \| "bottom-end" \| "top-start" \| "top-end"` | `"bottom-start"` |
+| `contentRole` | ARIA role, e.g. `"menu"`, `"tooltip"` | |
+
+Plus `trigger`, `content`, `open`, `defaultOpen` and `onOpenChange`, as on `Dropdown`.
+
+## Pagination
+
+Previous / current / next controls. Pair it with [`usePagination`](/intrinsic-ui/hooks), which
+does the slicing.
+
+<Example code={paginationCode}>
+  <PaginationDemo client:visible />
+</Example>
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `currentPage` | `number` | required |
+| `onPrevious`, `onNext` | `() => void` | |
+| `hasPrevious`, `hasNext` | `boolean` | `true` |
+| `previousLabel`, `nextLabel` | `ReactNode` | `"Previous"`, `"Next"` |
+| `currentLabel` | `ReactNode` | the page number |
+
+## StepItem
+
+A single step of a timeline or progress indicator; see [Steps](/intrinsic-ui/semantic-wrappers).

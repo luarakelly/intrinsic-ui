@@ -1,0 +1,141 @@
+---
+layout: ../layouts/DocsLayout.astro
+title: Tokens & theming
+description: The CSS custom properties behind every component, and the theme variables your app provides.
+---
+import { Stack } from "@luarakelly/intrinsic-ui";
+
+export const scale = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+
+## How tokens are used
+
+Props like `gap`, `paddingX` and `minWidth` accept a **scale token**, the strings `"0"` to `"9"`,
+or any CSS value:
+
+```tsx
+<Stack gap="4">…</Stack>                  {/* gap: var(--space-4) */}
+<Stack gap="1.25rem">…</Stack>            {/* raw CSS passes through */}
+<Stack gap="var(--my-gap)">…</Stack>      {/* so do your own variables */}
+```
+
+The same resolver is exported if you build your own primitives:
+
+```ts
+import { space, minWidth } from "@luarakelly/intrinsic-ui";
+
+space("4");      // "var(--space-4)"
+space("0");      // 0
+space("2rem");   // "2rem"
+minWidth("3");   // "var(--min-w-3)"
+```
+
+## Spacing: `--space-*`
+
+Fluid with `clamp()`: small on phones, larger on big screens, with no jumps. The bars below are the
+real tokens; resize the window to watch them change.
+
+<Stack gap="2" style={{ marginBlock: "var(--space-4)" }}>
+  {scale.map((step) => (
+    <Stack direction="row" align="center" gap="3" wrap="nowrap">
+      <code style={{ width: "6rem", flexShrink: 0 }}>--space-{step}</code>
+      <span style={{ height: "0.75rem", width: `var(--space-${step})`, background: "var(--accent)", borderRadius: "2px" }} />
+    </Stack>
+  ))}
+</Stack>
+
+| Token | Range |
+| --- | --- |
+| `--space-0` | `0` |
+| `--space-1` … `--space-3` | 0.25rem → 1rem (inside components) |
+| `--space-4` … `--space-6` | 1rem → 3rem (between components) |
+| `--space-7` … `--space-9` | 3rem → 8rem (between page sections) |
+
+Utility classes: `.gap-1`–`.gap-9`, `.p-*`, `.px-*`, `.py-*`.
+
+## Minimum widths: `--min-w-*`
+
+Used by `minWidth` tokens on `Stack` and `Flex`. They are fluid too, from
+`--min-w-1` (8–10rem) to `--min-w-8` (36–40rem), so `minWidth` accepts the tokens `"0"` to `"8"`.
+Classes: `.min-w-0` to `.min-w-6`.
+
+## Containers: `--container-*`
+
+| Token | Value | Used by |
+| --- | --- | --- |
+| `--container-xs` | 25rem | `.max-w-xs` |
+| `--container-sm` | 40rem | `<Container size="sm">` |
+| `--container-md` | 48rem | `<Container size="md">` |
+| `--container-lg` | 64rem | `<Container>` (default) |
+| `--container-xl` | 75rem | `<Container size="xl">` |
+| `--container-2xl` | 90rem | `<Container size="2xl">` |
+
+## Typography
+
+| Token | Classes |
+| --- | --- |
+| `--text-xs` … `--text-4xl` (fluid) | `.text-xs` … `.text-4xl` |
+| `--weight-regular` / `medium` / `semibold` / `bold` | `.font-regular` … `.font-bold` |
+| `--leading-tight` / `normal` / `relaxed` | `.leading-tight` … |
+
+Plus `.truncate` and `.text-break`.
+
+## Sizing, radius, motion, layers
+
+| Group | Tokens |
+| --- | --- |
+| Touch target | `--size-touch` (2.75rem, the minimum `Button` height) |
+| Radius | `--radius-sm` / `md` / `lg` / `full`, classes `.rounded-*` |
+| Borders | `--border-0` … `--border-4`, classes `.border`, `.border-t`, … |
+| Motion | `--duration-fast` / `normal` / `slow`, `--ease-*` |
+| Z-index | `--z-base`, `--z-dropdown`, `--z-sticky`, `--z-modal`, `--z-toast` |
+| Shadows | `--shadow-xs` … `--shadow-2xl`, classes `.shadow-*` |
+
+Override any token on `:root` (or any element) in your own CSS:
+
+```css
+:root {
+  --space-4: 1.25rem;          /* fixed instead of fluid */
+  --container-lg: 70rem;
+}
+```
+
+## Theme variables your app provides
+
+The library ships no colours. A few primitives read these variables, so define them in your app
+(this site does, in light and dark):
+
+| Variable | Read by |
+| --- | --- |
+| `--accent` | `Success`, `ProgressBar`, focus ring in the reset |
+| `--danger` | `ErrorState` |
+| `--foreground`, `--foreground-muted` | `Loader`, `Toast`, `Empty` |
+| `--border` | `Loader` |
+| `--surface-solid`, `--surface-hover` | `Toast`, `ProgressBar` track |
+| `--shadow-card` | `Toast` |
+| `--font-sans` | feedback components |
+
+```css
+:root {
+  --font-sans: system-ui, sans-serif;
+  --foreground: #16161d;
+  --foreground-muted: #5d5d6e;
+  --surface-solid: #fff;
+  --surface-hover: #f0f0f5;
+  --border: #e2e2ea;
+  --accent: #4f46e5;
+  --danger: #dc2626;
+  --shadow-card: 0 4px 12px rgb(0 0 0 / 0.08);
+}
+```
+
+## Importing parts of the CSS
+
+`styles.css` includes everything. To pick, import single files instead:
+
+```ts
+import "@luarakelly/intrinsic-ui/css/foundation/spacing.css";
+import "@luarakelly/intrinsic-ui/css/foundation/breakpoints.css"; // --min-w-* tokens
+import "@luarakelly/intrinsic-ui/css/foundation/containers.css";
+import "@luarakelly/intrinsic-ui/css/foundation/typography.css";
+// skip foundation/reset.css if you already have a reset
+```

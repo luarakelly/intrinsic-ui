@@ -1,0 +1,101 @@
+---
+layout: ../layouts/DocsLayout.astro
+title: Hooks
+description: Small, composable data and interaction hooks.
+---
+import Example from "../components/Example.astro";
+import ListExplorer from "../demos/ListExplorer";
+import explorerCode from "../demos/ListExplorer.tsx?raw";
+import ToggleDemo from "../demos/ToggleDemo";
+import toggleCode from "../demos/ToggleDemo.tsx?raw";
+
+The data hooks take an array and return a new one, so they chain: search, then filter, then sort,
+then paginate. Each one only re-computes when its inputs change.
+
+## Search, filter, sort, paginate
+
+<Example code={explorerCode}>
+  <ListExplorer client:visible />
+</Example>
+
+### useSearch
+
+```ts
+const { results, query, setQuery, clear, hasQuery } = useSearch({
+  items: posts,
+  keys: ["title", "author.name"], // nested keys with dots
+});
+```
+
+Case-insensitive match of `query` against the given keys.
+
+### useFilter
+
+```ts
+const { results, active, toggle, set, clear, isActive, hasActive } = useFilter({
+  items: posts,
+  key: "tags",   // works with a single value or an array per item
+  mode: "and",   // "and": items match every active value; "or": any of them
+});
+```
+
+### useSort
+
+```ts
+const { sorted, sortKey, direction, sortBy, toggleDirection } = useSort({
+  items: posts,
+  defaultKey: "date",
+  defaultDirection: "desc", // default "asc"
+});
+```
+
+### usePagination
+
+```ts
+const {
+  paginated, page, totalPages, hasPrevious, hasNext,
+  goTo, goNext, goPrevious, reset,
+} = usePagination({ items: posts, perPage: 10 });
+```
+
+`page` is always kept within range, even when the list shrinks after filtering.
+
+### useFetch
+
+```ts
+const { data, loading, error, refetch, isIdle } = useFetch<Post[]>("/api/posts", {
+  options: { headers: { Accept: "application/json" } }, // passed to fetch()
+  transform: (raw) => raw.items,                         // shape the response
+});
+```
+
+Pass `null` as the URL to wait (for example until you know an id).
+
+## Interaction hooks
+
+### useToggle
+
+<Example code={toggleCode}>
+  <ToggleDemo client:visible />
+</Example>
+
+```ts
+const [open, { toggle, on, off, set }] = useToggle(false);
+```
+
+### useClickOutside and useEscapeKey
+
+```ts
+const ref = useRef<HTMLDivElement>(null);
+useClickOutside(ref, close);   // click outside ref.current
+useEscapeKey(close, isOpen);   // second argument: only listen while active
+```
+
+### useFloatingPosition
+
+```ts
+const { top, left } = useFloatingPosition(open, triggerRef, "left"); // or "right"
+// page coordinates under the trigger, updated on scroll and resize while open
+```
+
+This powers `Dropdown`. Use it to place your own floating UI.

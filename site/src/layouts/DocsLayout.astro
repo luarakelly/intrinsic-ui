@@ -1,0 +1,66 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { Aside, Stack } from "@luarakelly/intrinsic-ui";
+import { GITHUB, NAV, url } from "../lib/url";
+
+interface Props {
+  frontmatter: { title: string; description?: string };
+}
+
+const { title, description } = Astro.props.frontmatter;
+
+const path = Astro.url.pathname.replace(/\/$/, "");
+const isCurrent = (href: string) => path === url(href).replace(/\/$/, "");
+
+// previous / next page, in sidebar order
+const pages = NAV.flatMap((group) => group.items);
+const index = pages.findIndex((page) => isCurrent(page.href));
+const prev = index > 0 ? pages[index - 1] : undefined;
+const next = index >= 0 && index < pages.length - 1 ? pages[index + 1] : undefined;
+
+const sourcePath = Astro.url.pathname.replace(/^\/intrinsic-ui\/?/, "").replace(/\/$/, "") || "index";
+---
+
+<BaseLayout title={title} description={description}>
+  <!--
+    The classic intrinsic "sidebar" layout: the sidebar has a preferred width,
+    the content grows 999x faster and has a minimum width. When both no longer
+    fit side by side, the row wraps; no media query involved.
+  -->
+  <Stack className="docs-shell" direction="row" gap="7" align="flex-start">
+    <Aside className="sidebar" basis="13rem" grow={1} minWidth="0">
+      <nav aria-label="Documentation">
+        <Stack gap="5">
+          {
+            NAV.map((group) => (
+              <Stack gap="1">
+                <h2>{group.title}</h2>
+                {group.items.map((item) => (
+                  <a href={url(item.href)} aria-current={isCurrent(item.href) ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                ))}
+              </Stack>
+            ))
+          }
+        </Stack>
+      </nav>
+    </Aside>
+
+    <Stack as="main" basis="0" grow={999} minWidth="min(100%, 34rem)" gap="0">
+      <div class="prose">
+        <h1>{title}</h1>
+        {description && <p class="lead">{description}</p>}
+        <slot />
+      </div>
+
+      <Stack direction="row" justify="space-between" gap="4" style={{ marginTop: "var(--space-8)", maxWidth: "52rem" }}>
+        {prev ? <a href={url(prev.href)}>← {prev.label}</a> : <span />}
+        {next && <a href={url(next.href)}>{next.label} →</a>}
+      </Stack>
+      <p class="muted" style="margin-top: var(--space-4)">
+        <a href={`${GITHUB}/edit/main/site/src/pages/${sourcePath}.mdx`}>Edit this page on GitHub</a>
+      </p>
+    </Stack>
+  </Stack>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Playground from "../components/playground/Playground";
+import { Container, Stack, Text } from "@luarakelly/intrinsic-ui";
+---
+
+<BaseLayout
+  title="Playground"
+  description="Build a layout with intrinsic-ui, resize it, and copy the code."
+>
+  <Container size="2xl" paddingX="4">
+    <Stack gap="5" style={{ paddingBlock: "var(--space-6)" }}>
+      <Stack gap="2" className="prose">
+        <Text as="h1">Playground</Text>
+        <Text as="p" className="lead">
+          Pick a recipe or a layout, change the props, then resize the frame with the presets, the
+          slider or its bottom-right corner. Everything adapts without a single media query. Copy
+          the code when you like what you see. The link keeps your settings.
+        </Text>
+      </Stack>
+      <Playground client:load />
+    </Stack>
+  </Container>
+</BaseLayout>

@@ -1,0 +1,90 @@
+---
+layout: ../layouts/DocsLayout.astro
+title: Concepts
+description: Why components should not know about screen sizes, and how intrinsic layout replaces breakpoints.
+---
+import Example from "../components/Example.astro";
+import StackSwitcher from "../demos/StackSwitcher";
+import switcherCode from "../demos/StackSwitcher.tsx?raw";
+import CardGrid from "../demos/CardGrid";
+import cardGridCode from "../demos/CardGrid.tsx?raw";
+import SidebarLayout from "../demos/SidebarLayout";
+import sidebarCode from "../demos/SidebarLayout.tsx?raw";
+
+## Components should not know about screen sizes
+
+A typical responsive component asks *"how wide is the screen?"*: through breakpoint props
+(`columns={{ sm: 1, md: 3 }}`), `useMediaQuery`, or an `isMobile` flag that renders a different
+tree.
+
+That breaks as soon as the component lives somewhere other than full width. A card grid in a
+sidebar on a wide screen is "desktop" by the viewport, yet only has 300px of room.
+
+intrinsic-ui asks a different question: **how much room do I actually have?** The browser
+already answers that through flexbox wrapping, grid `auto-fit` and `min-width`. Components
+built that way work in a page, a sidebar, a modal or a dashboard tile, unchanged.
+
+## Three tools that replace breakpoints
+
+### 1. Wrapping
+
+A row `Stack` wraps by default. Give its items a preferred size (`basis`) and let them `grow`, and
+you get columns that share the row while they fit, and stack when they don't:
+
+<Example code={switcherCode}>
+  <StackSwitcher />
+</Example>
+
+### 2. Auto-fit grids
+
+`Grid` with `minColumnWidth` becomes `repeat(auto-fit, minmax(<min>, 1fr))`: as many columns as
+fit, each at least that wide. This is how `Collection`, `Hero` and most card layouts work:
+
+<Example code={cardGridCode}>
+  <CardGrid />
+</Example>
+
+### 3. Minimum widths and growth ratios
+
+The sidebar pattern: one item has a preferred width, the other grows much faster (`grow={999}`)
+and has a minimum (`minWidth="60%"`). When the content would get narrower than its minimum, the
+row wraps:
+
+<Example code={sidebarCode}>
+  <SidebarLayout />
+</Example>
+
+## Fluid tokens
+
+Spacing (`--space-1` … `--space-9`) and type (`--text-xs` … `--text-4xl`) use `clamp()`. A
+`gap="4"` is 1rem on a phone and grows smoothly to 1.5rem on a large screen. You get proportional
+spacing without writing a breakpoint. See [Tokens & theming](/intrinsic-ui/tokens).
+
+## Layers
+
+```
+css tokens → primitives → semantic wrappers → patterns
+```
+
+| Layer | What it is | Examples |
+| --- | --- | --- |
+| **Tokens** | CSS custom properties and a few utility classes | `--space-4`, `--container-lg`, `.text-xl` |
+| **Primitives** | Unopinionated building blocks with an `as` prop | `Stack`, `Grid`, `Text`, `Button` |
+| **Slots** | Alignment helpers built on `Stack` | `Left`, `Center`, `Right` |
+| **Semantic wrappers** | Meaningful names over `Stack` / `Grid`, with the right HTML element | `Section`, `Card`, `Collection`, `Steps` |
+| **Patterns** | The only layer that may hold state | `Dropdown`, `Pagination`, `useSearch` |
+
+Each layer only imports from the layers below it. That keeps every layer replaceable, and lets the
+library grow by adding components rather than changing them.
+
+## Golden rules
+
+1. **`Stack` by default, `Grid` for collections.** Most layout is one-dimensional.
+2. **No `isMobile`, no breakpoint props, no layout switching.** If you need one, the layout is
+   probably missing a `basis`, a `minWidth` or a `wrap`.
+3. **Each layer imports only from the layer below it.**
+4. **Responsiveness emerges from layout, never from conditional rendering.**
+
+> One deliberate exception: `Grid` (and so `Section`) accepts `responsiveColumns`, which uses
+> media queries. It exists for the rare page-level grid that must change shape at a viewport
+> width. Prefer `minColumnWidth`.

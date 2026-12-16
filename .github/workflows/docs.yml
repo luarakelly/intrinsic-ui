@@ -1,0 +1,52 @@
+# Docs site (site/) → GitHub Pages: https://luarakelly.github.io/intrinsic-ui/
+# Pull requests: type-check and build only. Push to main (or a manual run): also deploy.
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "site/**", "package.json", "pnpm-lock.yaml", ".github/workflows/docs.yml"]
+  pull_request:
+    paths: ["src/**", "site/**", "package.json", "pnpm-lock.yaml", ".github/workflows/docs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter intrinsic-ui-docs check
+      - run: pnpm --filter intrinsic-ui-docs build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

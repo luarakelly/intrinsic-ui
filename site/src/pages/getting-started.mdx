@@ -1,0 +1,76 @@
+---
+layout: ../layouts/DocsLayout.astro
+title: Installation
+description: Add intrinsic-ui to a React project, load the styles and build your first layout.
+---
+import Example from "../components/Example.astro";
+import SectionDemo from "../demos/SectionDemo";
+import sectionCode from "../demos/SectionDemo.tsx?raw";
+import { releaseUrl } from "../lib/url";
+import pkg from "../../../package.json";
+
+export const install = releaseUrl(pkg.version);
+
+## 1. Install
+
+intrinsic-ui needs **React 18.2 or 19**. Each release is attached to its
+[GitHub Release](https://github.com/luarakelly/intrinsic-ui/releases) as a package file. Install it
+with any package manager:
+
+<pre><code>{`pnpm add ${install}
+# or
+npm install ${install}`}</code></pre>
+
+The package name is `@luarakelly/intrinsic-ui`, so imports stay the same whichever way you install it.
+To upgrade, change the version in the URL.
+
+## 2. Load the styles once
+
+The components use CSS custom properties for spacing, sizing and type, plus a small reset. Import
+the stylesheet once, at your app's entry point or root layout:
+
+```ts
+import "@luarakelly/intrinsic-ui/styles.css";
+```
+
+| Framework | Where |
+| --- | --- |
+| Vite / React | `src/main.tsx` |
+| Next.js (app router) | `app/layout.tsx` |
+| Astro | your base layout's frontmatter |
+| Remix / React Router | `app/root.tsx` |
+
+Don't want the reset? Import only the files you need, for example
+`@luarakelly/intrinsic-ui/css/foundation/spacing.css`. See [Tokens & theming](/intrinsic-ui/tokens).
+
+## 3. Compose
+
+Everything comes from the package root:
+
+<Example code={sectionCode} open>
+  <SectionDemo />
+</Example>
+
+> The `className`s in the examples (`card`, `muted`, `box`, …) belong to this docs site. The
+> library is **headless**: it handles structure and spacing, and you bring the look, with
+> Tailwind, CSS modules or plain CSS.
+
+## 4. Theme it
+
+A few primitives, like the feedback states, read colour variables that your app defines (`--accent`,
+`--danger`, `--foreground`, …). Set them on `:root`; the full list is on
+[Tokens & theming](/intrinsic-ui/tokens).
+
+## Framework notes
+
+- **Next.js app router:** the bundle starts with `"use client"`, so you can import components into
+  Server Components directly.
+- **Astro:** components render to static HTML with no JavaScript unless you add a `client:*`
+  directive. This site is built that way: layout components ship zero JS.
+- **TypeScript:** types ship with the package. Every component's props are exported as
+  `ComponentNameProps`.
+
+## Next
+
+- Learn the ideas behind it in [Concepts](/intrinsic-ui/concepts).
+- Try layouts in the [Playground](/intrinsic-ui/playground).

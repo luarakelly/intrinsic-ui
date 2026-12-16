@@ -4,6 +4,9 @@
 No breakpoint props, no `isMobile`, no mobile variants: layouts adapt because of how they
 are built.
 
+**[Documentation and live examples](https://luarakelly.github.io/intrinsic-ui/)** ·
+**[Playground](https://luarakelly.github.io/intrinsic-ui/playground)**
+
 Install a release straight from GitHub:
 
 ```sh
@@ -96,7 +99,7 @@ Most accept an `as` prop for polymorphism.
 
 | Primitive | Purpose |
 | :-- | :-- |
-| `Stack` | Sequential one-dimensional layout (wraps by default) |
+| `Stack` | Sequential one-dimensional layout (rows wrap by default) |
 | `Flex` | Lower-level flexbox primitive under `Stack` |
 | `Grid` | Two-dimensional layout; `minColumnWidth` gives auto-fit columns |
 | `Container` | Width-constrained content area |
@@ -168,7 +171,12 @@ The only layer that may own state.
 pnpm install
 pnpm check      # lint, typecheck, tests and build
 pnpm dev        # rebuild on change
+pnpm docs:dev   # docs site at localhost:4321/intrinsic-ui, using the live source
 ```
+
+The docs site lives in [`site/`](./site) (Astro + MDX). Every example there is a real file in
+`site/src/demos/`, rendered live and shown as code. It deploys to GitHub Pages on every push to
+`main` that touches `src/` or `site/`.
 
 To try local changes in another project without publishing:
 

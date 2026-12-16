@@ -1,0 +1,176 @@
+---
+layout: ../layouts/DocsLayout.astro
+title: Primitives
+description: The building blocks. They know nothing about your app or its look, only structure.
+---
+import Example from "../components/Example.astro";
+import StackBasic from "../demos/StackBasic";
+import stackBasicCode from "../demos/StackBasic.tsx?raw";
+import StackRow from "../demos/StackRow";
+import stackRowCode from "../demos/StackRow.tsx?raw";
+import StackSwitcher from "../demos/StackSwitcher";
+import switcherCode from "../demos/StackSwitcher.tsx?raw";
+import GridAutoFit from "../demos/GridAutoFit";
+import gridCode from "../demos/GridAutoFit.tsx?raw";
+import ContainerDemo from "../demos/ContainerDemo";
+import containerCode from "../demos/ContainerDemo.tsx?raw";
+import TextDemo from "../demos/TextDemo";
+import textCode from "../demos/TextDemo.tsx?raw";
+import ButtonDemo from "../demos/ButtonDemo";
+import buttonCode from "../demos/ButtonDemo.tsx?raw";
+import InputRow from "../demos/InputRow";
+import inputCode from "../demos/InputRow.tsx?raw";
+import FeedbackDemo from "../demos/FeedbackDemo";
+import feedbackCode from "../demos/FeedbackDemo.tsx?raw";
+
+Layout primitives accept an **`as`** prop to choose the rendered element, and pass any other
+HTML attribute (`id`, `aria-*`, `onClick`, …) through to it. `className` and `style` are merged.
+
+## Stack
+
+The default layout: a one-dimensional flex container. It is a **column** unless you say otherwise.
+As a **row** it **wraps** by default, which is what makes row layouts adapt.
+
+<Example code={stackBasicCode}>
+  <StackBasic />
+</Example>
+
+A row of natural-width items wraps onto new lines instead of overflowing:
+
+<Example code={stackRowCode}>
+  <StackRow />
+</Example>
+
+Give items a `basis` and let them `grow`, and they share the row until they no longer fit:
+
+<Example code={switcherCode}>
+  <StackSwitcher />
+</Example>
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `direction` | `"row" \| "column"` | `"column"` | |
+| `gap` | token `"0"`–`"9"` or CSS length | `"3"` | space between items |
+| `wrap` | CSS `flex-wrap` | rows: `"wrap"`, columns: `"nowrap"` | |
+| `align` | CSS `align-items` | | |
+| `justify` | CSS `justify-content` | | |
+| `basis`, `grow`, `shrink` | CSS `flex-*` | | the Stack's own size as a flex item |
+| `minWidth` | token `"0"`–`"8"` or CSS length | `"0"` | `0` lets content shrink instead of overflowing |
+| `fullWidth`, `fullHeight` | `boolean` | `false` | width / height 100% |
+| `width`, `height`, `minHeight`, `maxWidth`, `maxHeight` | CSS length | | |
+| `inline` | `boolean` | `false` | `inline-flex` |
+| `as` | element type | `"div"` | |
+
+## Flex
+
+The lower-level primitive under `Stack`, with plain flexbox defaults: `direction="row"`,
+`wrap="nowrap"`, no gap. It takes the same props as `Stack`. Reach for it when you want flexbox
+without Stack's opinions.
+
+## Grid
+
+Two-dimensional layout. With **`minColumnWidth`** it becomes an auto-fit grid: as many columns as
+fit, each at least that wide.
+
+<Example code={gridCode}>
+  <GridAutoFit />
+</Example>
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `minColumnWidth` | CSS length | | `repeat(auto-fit, minmax(<value>, 1fr))` |
+| `columns` | CSS `grid-template-columns` | `"1fr"` | wins over `minColumnWidth` |
+| `rows` | CSS `grid-template-rows` | | |
+| `autoFlow`, `autoRows`, `autoColumns` | CSS `grid-auto-*` | | |
+| `gap` | token or CSS length | `"4"` | |
+| `alignItems`, `justifyItems`, `alignContent`, `justifyContent` | CSS | | |
+| `fullWidth` | `boolean` | `true` | |
+| `fullHeight` | `boolean` | `false` | |
+| `minWidth`, `minHeight` | CSS length | `0` | |
+| `responsiveColumns` | `{ base?, sm?, md?, lg? }` | | media-query columns at 640/768/1024px. Prefer `minColumnWidth` |
+| `as` | element type | `"div"` | |
+
+## Container
+
+Centres content and caps its width at a container token, with inline padding. Below the cap it is
+simply full width.
+
+<Example code={containerCode}>
+  <ContainerDemo />
+</Example>
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg" \| "xl" \| "2xl"` | `"lg"` (64rem) |
+| `paddingX` | token `"0"`–`"9"` | `"4"` |
+
+## Text
+
+Semantic typography. Choose the element with `as`; size it with your own classes (or the
+`.text-*` utilities). Long words wrap instead of overflowing.
+
+<Example code={textCode}>
+  <TextDemo />
+</Example>
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `as` | `span`, `p`, `label`, `small`, `strong`, `em`, `blockquote`, `h1`–`h6` | `"span"` |
+| `truncate` | `boolean`: one line with an ellipsis | `false` |
+
+## Button
+
+An action, or a link with `as="a"`. It is an `inline-flex` row that centres its content, at least
+`--size-touch` (2.75rem) tall, and defaults to `type="button"` so it never submits a form by
+accident.
+
+<Example code={buttonCode}>
+  <ButtonDemo />
+</Example>
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `as` | `"button" \| "a"` | `"button"` |
+| `gap` | token `"0"`–`"9"` (between icon and label) | `"2"` |
+| `fullWidth` | `boolean` | `false` |
+| `type` | button type | `"button"` |
+
+All `<button>` (or `<a>`) attributes pass through.
+
+## Input
+
+A plain `<input>` that fills its container (`width: 100%`, `min-width: 0`), so it behaves inside
+flex rows. Every input attribute passes through.
+
+<Example code={inputCode}>
+  <InputRow />
+</Example>
+
+## Image
+
+An `<img>` that never overflows (`max-width: 100%`, `height: auto`), lazy-loaded and
+async-decoded by default. Extra prop: `objectFit`.
+
+```tsx
+<Image src="/cover.jpg" alt="Cover" objectFit="cover" style={{ aspectRatio: "16 / 9" }} />
+```
+
+## Feedback
+
+Small status primitives with the right ARIA roles. They read [theme variables](/intrinsic-ui/tokens)
+for colour.
+
+<Example code={feedbackCode}>
+  <FeedbackDemo />
+</Example>
+
+| Component | Renders | Props |
+| --- | --- | --- |
+| `Loader` | spinner, `role="status"` | `size` (default `"16px"`) |
+| `ProgressBar` | `role="progressbar"` | `value` 0–100 |
+| `Success` | `role="status"` | `div` attributes |
+| `ErrorState` | `role="alert"` | `div` attributes |
+| `Toast` | `role="status"`, `aria-live="polite"` | `div` attributes |
+| `Empty` | muted, centred text | `div` attributes |
+
+`ErrorState` is named that way so it never hides JavaScript's global `Error`.

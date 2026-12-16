@@ -1,0 +1,69 @@
+---
+/**
+ * A live example: the real component rendered in a frame the reader can
+ * resize (drag the corner, or use the slider), plus the example's source.
+ *
+ * Usage in MDX:
+ *   import Demo from "../demos/StackBasic";
+ *   import code from "../demos/StackBasic.tsx?raw";
+ *   <Example code={code}><Demo /></Example>
+ */
+import { Code } from "astro:components";
+
+interface Props {
+  code?: string;
+  /** start with the code expanded */
+  open?: boolean;
+  /** initial frame width, e.g. "480px" (defaults to full width) */
+  width?: string;
+}
+
+const { code, open = false, width } = Astro.props;
+---
+
+<figure class="example" data-example>
+  <div class="example-stage">
+    <div class="example-frame" data-frame style={width ? `width: ${width}` : undefined}>
+      <slot />
+    </div>
+  </div>
+  <label class="example-bar" style="display:flex; align-items:center; gap: var(--space-3); flex-wrap: wrap;">
+    <span>Container width</span>
+    <input type="range" min="200" max="1200" step="10" data-slider aria-label="Example container width" />
+    <output data-readout>—</output>
+  </label>
+  {
+    code && (
+      <details class="example-code" open={open}>
+        <summary>Show code</summary>
+        <Code code={code.trim()} lang="tsx" themes={{ light: "github-light", dark: "github-dark" }} />
+      </details>
+    )
+  }
+</figure>
+
+<script>
+  // Width readout + slider for every example frame (the frame itself also has a
+  // native resize handle in its bottom-right corner).
+  for (const example of document.querySelectorAll<HTMLElement>("[data-example]")) {
+    const frame = example.querySelector<HTMLElement>("[data-frame]")!;
+    const slider = example.querySelector<HTMLInputElement>("[data-slider]")!;
+    const readout = example.querySelector<HTMLOutputElement>("[data-readout]")!;
+
+    const stageWidth = () => frame.parentElement!.clientWidth -
+      parseFloat(getComputedStyle(frame.parentElement!).paddingLeft) * 2;
+
+    const sync = () => {
+      const w = Math.round(frame.getBoundingClientRect().width);
+      readout.value = `${w}px`;
+      slider.max = String(Math.max(200, Math.round(stageWidth())));
+      slider.value = String(w);
+    };
+
+    new ResizeObserver(sync).observe(frame);
+    slider.addEventListener("input", () => {
+      frame.style.width = `${slider.value}px`;
+    });
+    sync();
+  }
+</script>
