@@ -4,10 +4,16 @@
 No breakpoint props, no `isMobile`, no mobile variants: layouts adapt because of how they
 are built.
 
+Install a release straight from GitHub:
+
 ```sh
-pnpm add @luarakelly/intrinsic-ui
-# or: npm install @luarakelly/intrinsic-ui
+pnpm add https://github.com/luarakelly/intrinsic-ui/releases/download/v0.1.0/luarakelly-intrinsic-ui-0.1.0.tgz
+# or: npm install <the same URL>
 ```
+
+Every [release](https://github.com/luarakelly/intrinsic-ui/releases) has its own `.tgz`. Change
+the version in the URL to upgrade. The package is not on npm yet; once it is, this becomes
+`pnpm add @luarakelly/intrinsic-ui`, with no code changes.
 
 Requires React 18.2 or 19.
 
@@ -177,7 +183,9 @@ pnpm link --global @luarakelly/intrinsic-ui
 
 1. Update `version` in `package.json` and add an entry to `CHANGELOG.md`.
 2. Commit, then tag and push: `git tag v0.2.0 && git push --follow-tags`.
-3. The **Release** workflow runs the checks and publishes to npm with provenance.
+3. The **Release** workflow runs the checks, creates a GitHub Release with the package `.tgz`
+   attached and, once the `NPM_PUBLISH` repository variable is `true`, publishes to npm with
+   provenance.
 
 ---
 

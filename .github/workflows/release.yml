@@ -1,9 +1,15 @@
-# Pushing a version tag (v1.2.3) runs the checks and publishes that version to npm.
+# Pushing a version tag (v1.2.3) runs the checks, then:
+#   1. creates a GitHub Release with the built package attached (.tgz), and
+#   2. publishes to npm, but only once npm is set up (repository variable NPM_PUBLISH = true).
 #
-# Authentication uses npm "trusted publishing" (OIDC): no token is stored in GitHub.
-# One-time setup, after the first manual `npm publish`:
+# Install from the GitHub Release:
+#   pnpm add https://github.com/luarakelly/intrinsic-ui/releases/download/v1.2.3/luarakelly-intrinsic-ui-1.2.3.tgz
+#
+# npm uses "trusted publishing" (OIDC), so no token is stored in GitHub. One-time setup, after
+# the first manual `npm publish`:
 #   npmjs.com > @luarakelly/intrinsic-ui > Settings > Trusted publisher > GitHub Actions
 #   owner: luarakelly, repository: intrinsic-ui, workflow: release.yml
+# then set the repository variable NPM_PUBLISH to true (Settings > Secrets and variables > Actions > Variables).
 name: Release
 
 on:
@@ -14,10 +20,10 @@ permissions:
   contents: read
 
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write # create the GitHub Release
       id-token: write # npm trusted publishing + provenance
     steps:
       - uses: actions/checkout@v7
@@ -37,4 +43,18 @@ jobs:
           fi
 
       - run: pnpm check
-      - run: npm publish --provenance --access public
+
+      - name: Pack
+        run: pnpm pack
+
+      - name: GitHub Release with the package attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" ./*.tgz \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
+
+      - name: Publish to npm
+        if: vars.NPM_PUBLISH == 'true'
+        run: npm publish ./*.tgz --provenance --access public
