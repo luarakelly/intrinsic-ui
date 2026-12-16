@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - **Fix:** a column `Stack` no longer wraps by default. Wrapping a column had no benefit, and it
   made children as wide as their longest unbreakable line (code blocks, URLs), so the column could
