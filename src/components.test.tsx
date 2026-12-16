@@ -55,3 +55,11 @@ describe("Section", () => {
     expect(container.querySelector("style")!.textContent).toContain(`.${cls}`);
   });
 });
+
+describe("token fixes", () => {
+  it("PageShell's default gap is a real scale token", async () => {
+    const { PageShell } = await import("./semantic-wrappers/PageShell");
+    const { container } = render(<PageShell />);
+    expect(container.querySelector("main")!.style.gap).toBe("var(--space-7)");
+  });
+});

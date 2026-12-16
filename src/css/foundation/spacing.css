@@ -1,4 +1,6 @@
 :root {
+  --space-0: 0;
+
   /* UI spacing (small → medium) */
   --space-1: clamp(0.25rem, 0.2vw + 0.2rem, 0.5rem);
   --space-2: clamp(0.5rem, 0.3vw + 0.3rem, 0.75rem);
