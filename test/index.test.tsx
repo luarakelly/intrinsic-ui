@@ -44,3 +44,12 @@ describe("package entry", () => {
     expect(getByText("Second")).toBeInTheDocument();
   });
 });
+
+describe("Text", () => {
+  it("passes HTML attributes through to the element", () => {
+    const { container } = render(<Text as="h2" id="t" aria-live="polite">Hi</Text>);
+    const h2 = container.querySelector("h2")!;
+    expect(h2.id).toBe("t");
+    expect(h2.getAttribute("aria-live")).toBe("polite");
+  });
+});

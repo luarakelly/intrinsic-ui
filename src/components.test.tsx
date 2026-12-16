@@ -63,3 +63,20 @@ describe("token fixes", () => {
     expect(container.querySelector("main")!.style.gap).toBe("var(--space-7)");
   });
 });
+
+describe("Stack wrapping", () => {
+  it("wraps rows by default but not columns", async () => {
+    const { Stack } = await import("./primitives/layout/Stack");
+    const { container } = render(
+      <>
+        <Stack direction="row" data-testid="row" />
+        <Stack data-testid="column" />
+        <Stack wrap="wrap" data-testid="forced" />
+      </>,
+    );
+    const style = (id: string) => (container.querySelector(`[data-testid="${id}"]`) as HTMLElement).style;
+    expect(style("row").flexWrap).toBe("wrap");
+    expect(style("column").flexWrap).toBe("nowrap");
+    expect(style("forced").flexWrap).toBe("wrap");
+  });
+});

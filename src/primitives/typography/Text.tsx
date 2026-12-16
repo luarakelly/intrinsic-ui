@@ -17,7 +17,7 @@ type TextElement =
   | "h5"
   | "h6";
 
-export type TextProps<C extends ElementType = "span"> = {
+type TextOwnProps<C extends ElementType = "span"> = {
   as?: C extends TextElement ? C : TextElement;
 
   className?: string;
@@ -27,6 +27,11 @@ export type TextProps<C extends ElementType = "span"> = {
 
   children?: React.ReactNode;
 };
+
+// Own props plus the element's normal HTML attributes (id, aria-*, title, ...),
+// which are passed through to the rendered element.
+export type TextProps<C extends ElementType = "span"> = TextOwnProps<C> &
+  Omit<React.ComponentPropsWithoutRef<C>, keyof TextOwnProps<C>>;
 
 export function Text<C extends ElementType = "span">({
   as,

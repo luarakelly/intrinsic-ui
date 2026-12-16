@@ -17,7 +17,7 @@ export function Stack({
   gap = "3",
   align,
   justify,
-  wrap = "wrap",
+  wrap,
   grow,
   shrink,
   minWidth = "0",
@@ -32,7 +32,11 @@ export function Stack({
       gap={gap}
       align={align}
       justify={justify}
-      wrap={wrap}
+      // Rows wrap by default: that is what makes them adapt. Columns don't:
+      // wrapping a column has no benefit, and a multi-line flex container
+      // sizes children to their content, so a long code line or URL would
+      // push the whole column wider than its container.
+      wrap={wrap ?? (direction === "row" ? "wrap" : "nowrap")}
       grow={grow}
       shrink={shrink}
       minWidth={minWidth}

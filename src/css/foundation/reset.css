@@ -135,6 +135,16 @@ optgroup {
   -webkit-appearance: none;
 }
 
+/*
+  Keep native rendering for controls that have no visible
+  shape without it: otherwise checkboxes, radios and range
+  sliders become invisible until the app re-styles them.
+*/
+input:where([type="checkbox"], [type="radio"], [type="range"]) {
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+
 button {
   cursor: pointer;
   text-align: left;
