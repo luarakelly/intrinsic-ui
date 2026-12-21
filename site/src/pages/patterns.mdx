@@ -60,6 +60,33 @@ does the slicing.
 | `previousLabel`, `nextLabel` | `ReactNode` | `"Previous"`, `"Next"` |
 | `currentLabel` | `ReactNode` | the page number |
 
+## TableOfContents
+
+Links to the page's headings, in a `nav` labelled "On this page". The section being read is
+marked `aria-current="location"` as you scroll ([`useScrollSpy`](/intrinsic-ui/hooks)); nested
+items are indented by `depth`.
+
+```tsx
+<Aside sticky>
+  <TableOfContents
+    items={[
+      { id: "intro", label: "Introduction" },
+      { id: "api", label: "API" },
+      { id: "props", label: "Props", depth: 2 },
+    ]}
+    linkClassName="toc-entry"   /* style the current one with .toc-entry[aria-current] */
+  />
+</Aside>
+```
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `{ id, label, depth? }[]` | required |
+| `label` | `string` | `"On this page"` |
+| `activeId` | `string \| null` | follows the scroll |
+| `line` | `number` (0–1) | `0.3` |
+| `linkClassName` | `string` | |
+
 ## StepItem
 
 A single step of a timeline or progress indicator; see [Steps](/intrinsic-ui/semantic-wrappers).
