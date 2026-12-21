@@ -12,7 +12,7 @@ export type StackProps = Omit<
   minWidth?: MinWidthToken;
 };
 
-export function Stack({
+export const Stack = React.forwardRef(function Stack({
   direction = "column",
   gap = "3",
   align,
@@ -24,9 +24,10 @@ export function Stack({
   as,
   className,
   ...props
-}: StackProps) {
+}: StackProps, ref: React.ForwardedRef<any>) {
   return (
     <Flex
+      ref={ref}
       as={as}
       direction={direction}
       gap={gap}
@@ -44,4 +45,4 @@ export function Stack({
       {...props}
     />
   );
-}
+}) as (props: StackProps) => React.ReactElement | null;

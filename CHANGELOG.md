@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Add:** `Flex` and `Stack` forward their `ref` to the rendered element (React 18 too), so hooks
+  that need the DOM node work on them.
+
 ## 0.1.3
 
 - **Fix:** `Empty`, `ErrorState`, `Success` and `Toast` no longer override your classes. They set
