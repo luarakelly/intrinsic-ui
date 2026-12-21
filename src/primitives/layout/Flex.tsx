@@ -34,10 +34,10 @@ export type FlexProps<C extends ElementType = "div"> =
 
 function FlexInner<C extends ElementType = "div">({
   as,
-  direction = "row",
+  direction,
   align,
   justify,
-  wrap = "nowrap",
+  wrap,
   gap,
   grow,
   shrink,
@@ -46,7 +46,7 @@ function FlexInner<C extends ElementType = "div">({
   fullHeight = false,
   width,
   height,
-  minWidth = "0",
+  minWidth,
   minHeight,
   maxWidth,
   maxHeight,
@@ -62,9 +62,10 @@ function FlexInner<C extends ElementType = "div">({
     <Component
       {...rest}
       ref={ref}
-      className={className}
+      // the defaults (display, row, no wrap, min-width 0) come from :where(.flex) in the styles,
+      // so the user's classes win; only the props passed are set inline
+      className={["flex", inline && "flex-inline", className].filter(Boolean).join(" ")}
       style={{
-        display: inline ? "inline-flex" : "flex",
         flexDirection: direction,
         alignItems: align,
         justifyContent: justify,
@@ -79,7 +80,6 @@ function FlexInner<C extends ElementType = "div">({
         minHeight,
         maxWidth,
         maxHeight,
-        boxSizing: "border-box",
         ...style,
       }}
     >

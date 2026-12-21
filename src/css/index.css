@@ -14,6 +14,7 @@
 @import "./foundation/reset.css";
 
 /* Component defaults: after the reset, which has the same (zero) specificity */
+@import "./utils/primitives.css";
 @import "./utils/feedback.css";
 @import "./utils/behaviours.css";
 @import "./utils/forms.css";

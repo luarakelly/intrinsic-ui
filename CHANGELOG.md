@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Fix:** `Flex`, `Stack`, `Grid` and `Text` (and so every wrapper built on them: `Header`,
+  `Aside`, `Card`, `Section`, `Collection`...) no longer override your classes. Their defaults
+  were inline styles, so a `gap-2`, a `hide` or a `flex-wrap` of yours never applied. The defaults
+  now come from `:where(.flex)`, `:where(.stack)`, `:where(.grid)` and `:where(.text)` in
+  `styles.css` (also `css/utils/primitives.css`); only the props you pass are set inline, and
+  those still win. Load `styles.css`: without it, these components get no default layout.
 - **Fix:** `Button` no longer overrides your classes. Its default look (centred content, a small gap,
   touch-size height, no underline, no wrapping) used to be inline styles, which beat any class, so
   a `gap-4` or a hover underline of yours never applied. It now comes from `:where(.button)` in

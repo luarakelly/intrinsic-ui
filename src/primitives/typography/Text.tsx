@@ -46,19 +46,10 @@ export function Text<C extends ElementType = "span">({
   return (
     <Component
       {...rest}
-      className={className}
-      style={{
-        minWidth: 0,
-        overflowWrap: "break-word",
-
-        ...(truncate && {
-          overflow: "hidden",
-          textOverflow: "ellipsis",
-          whiteSpace: "nowrap",
-        }),
-
-        ...style,
-      }}
+      // min-width 0, breaking long words, and the truncation come from :where(.text) and
+      // :where(.text-truncate) in the styles, so the user's classes win
+      className={["text", truncate && "text-truncate", className].filter(Boolean).join(" ")}
+      style={style}
     >
       {children}
     </Component>

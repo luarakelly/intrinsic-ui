@@ -124,7 +124,7 @@ export function Grid<C extends ElementType = "div">({
   autoRows,
   autoColumns,
 
-  gap = "4",
+  gap,
 
   justifyItems,
   alignItems,
@@ -132,14 +132,14 @@ export function Grid<C extends ElementType = "div">({
   justifyContent,
   alignContent,
 
-  fullWidth = true,
+  fullWidth,
   fullHeight = false,
 
   width,
   height,
 
-  minWidth = 0,
-  minHeight = 0,
+  minWidth,
+  minHeight,
 
   maxWidth,
   maxHeight,
@@ -157,11 +157,13 @@ export function Grid<C extends ElementType = "div">({
   // characters that are valid in a CSS class selector.
   const id = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
 
-  const fallbackColumns =
+  // without columns or minColumnWidth: one column, from :where(.grid) in the styles
+  const ownColumns =
     columns ??
     (minColumnWidth
       ? `repeat(auto-fit, minmax(${minColumnWidth}, 1fr))`
-      : "1fr");
+      : undefined);
+  const fallbackColumns = ownColumns ?? "1fr";
 
   const responsiveStyleTag =
     responsiveColumns
@@ -176,19 +178,20 @@ export function Grid<C extends ElementType = "div">({
 
       <Component
         {...rest}
+        // the defaults (display grid, one column, gap 4, full width, min sizes 0) come from
+        // :where(.grid) in the styles, so the user's classes win; only the props passed are inline
         className={[
+          "grid",
           className,
           responsiveColumns ? `grid-${id}` : "",
         ]
           .filter(Boolean)
           .join(" ")}
         style={{
-          display: "grid",
-
-          // fallback or fixed columns
+          // fixed columns (responsiveColumns use the class above)
           gridTemplateColumns: responsiveColumns
             ? undefined
-            : fallbackColumns,
+            : ownColumns,
 
           gridTemplateRows: rows,
 
@@ -204,7 +207,7 @@ export function Grid<C extends ElementType = "div">({
           justifyContent,
           alignContent,
 
-          width: fullWidth ? "100%" : width,
+          width: fullWidth ? "100%" : fullWidth === false ? (width ?? "auto") : width,
           height: fullHeight ? "100%" : height,
 
           minWidth,
@@ -212,8 +215,6 @@ export function Grid<C extends ElementType = "div">({
 
           maxWidth,
           maxHeight,
-
-          boxSizing: "border-box",
 
           ...style,
         }}

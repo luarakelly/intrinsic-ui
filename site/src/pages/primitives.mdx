@@ -26,6 +26,11 @@ import feedbackCode from "../demos/FeedbackDemo.tsx?raw";
 Layout primitives accept an **`as`** prop to choose the rendered element, and pass any other
 HTML attribute (`id`, `aria-*`, `onClick`, …) through to it. `className` and `style` are merged.
 
+Their defaults (a column with a gap, a wrapping row, a one-column grid, …) come from the styles
+with zero specificity (`:where(.stack)`, `:where(.grid)`, …), so **your classes always win**:
+`className="gap-2"` or `className="hide"` just works. Only the props you pass are set inline, and
+those win over both.
+
 ## Stack
 
 The default layout: a one-dimensional flex container. It is a **column** unless you say otherwise.
