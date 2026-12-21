@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Fix:** `Button` no longer overrides your classes. Its default look (centred content, a small gap,
+  touch-size height, no underline, no wrapping) used to be inline styles, which beat any class, so
+  a `gap-4` or a hover underline of yours never applied. It now comes from `:where(.button)` in
+  `styles.css` (also `css/utils/buttons.css`); only the `gap` and `fullWidth` you pass are inline.
 - **Remove:** the slot components `Left`, `Center`, `Right`, `ColumnTop`, `ColumnCenter` and
   `ColumnBottom`, and their docs page. Nothing in the library used them, and each was a `Stack`
   with preset props. Use `Stack` with the same props instead: `Left` was

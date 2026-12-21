@@ -26,6 +26,18 @@ describe("Button", () => {
     expect(a.style.width).toBe("100%");
   });
 
+  it("leaves its default look to CSS, so the user's classes win", () => {
+    const { container } = render(<Button className="gap-4 underline">Go</Button>);
+    const button = container.querySelector("button")!;
+    expect(button.className).toBe("button show-inline-flex gap-4 underline");
+    expect(button.getAttribute("style")).toBeNull();
+  });
+
+  it("sets only the props you pass inline", () => {
+    const { container } = render(<Button gap="1">Go</Button>);
+    expect(container.querySelector("button")!.getAttribute("style")).toBe("gap: var(--space-1);");
+  });
+
   it("defaults to type=button so it never submits a form by accident", () => {
     const { container } = render(<Button>Go</Button>);
     expect(container.querySelector("button")!.getAttribute("type")).toBe("button");
