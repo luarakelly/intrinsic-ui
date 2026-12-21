@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
 
 - **Fix:** `Empty`, `ErrorState`, `Success` and `Toast` no longer override your classes. They set
   their font, colour, padding and alignment inline, so a class like `font-mono` or `text-left` had

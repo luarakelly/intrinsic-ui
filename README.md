@@ -20,7 +20,7 @@ The site itself is built with intrinsic-ui.
 Install a release straight from GitHub:
 
 ```sh
-pnpm add https://github.com/luarakelly/intrinsic-ui/releases/download/v0.1.2/luarakelly-intrinsic-ui-0.1.2.tgz
+pnpm add https://github.com/luarakelly/intrinsic-ui/releases/download/v0.1.3/luarakelly-intrinsic-ui-0.1.3.tgz
 # or: npm install <the same URL>
 ```
 
