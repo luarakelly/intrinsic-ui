@@ -8,7 +8,7 @@ describe("package entry", () => {
   it("exports every layer from the root", () => {
     for (const name of [
       "Stack", "Flex", "Grid", "Container", "Text", "Button", "Input", "Image",
-      "ErrorState", "Loader", "Left", "Center", "Right",
+      "ErrorState", "Loader",
       "Section", "Card", "Collection", "Article", "Navigation", "Steps",
       "StepItem", "Dropdown", "Pagination",
       "useSearch", "useFilter", "useSort", "usePagination", "useFetch", "useToggle",

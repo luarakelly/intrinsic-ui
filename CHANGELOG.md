@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Remove:** the slot components `Left`, `Center`, `Right`, `ColumnTop`, `ColumnCenter` and
+  `ColumnBottom`, and their docs page. Nothing in the library used them, and each was a `Stack`
+  with preset props. Use `Stack` with the same props instead: `Left` was
+  `<Stack direction="row" align="center" shrink={0} minWidth={0}>`, `Center` added `grow={1}`
+  and `justify="center"`, `Right` added `justify="flex-end"`, and the column ones were
+  `<Stack direction="column">` with `justify` or `grow={1}`.
+
 ## 0.2.0
 
 - **Add:** `useInstallPWA()`: whether and how the site can be installed as an app (`status`:

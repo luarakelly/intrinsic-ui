@@ -37,13 +37,6 @@ export * from "./primitives/feedback/ProgressBar";
 export * from "./primitives/feedback/Success";
 export * from "./primitives/feedback/Toast";
 
-/* ─── Slots ──────────────────────────────────────────── */
-export * from "./slots/RowLeft";
-export * from "./slots/RowCenter";
-export * from "./slots/RowRight";
-export * from "./slots/ColumnTop";
-export * from "./slots/ColumnCenter";
-export * from "./slots/ColumnBottom";
 
 /* ─── Semantic wrappers ──────────────────────────────── */
 export * from "./semantic-wrappers/AppShell";
