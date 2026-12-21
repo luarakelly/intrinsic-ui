@@ -1,5 +1,5 @@
 import {
-  Button, Card, Collection, Empty, Input, Pagination, Stack, Text,
+  Button, Card, Collection, Empty, Input, Pagination, Stack, Tag, Text,
   step, useHookCollection,
 } from "@luarakelly/intrinsic-ui";
 
@@ -45,16 +45,16 @@ export default function CollectionDemo() {
 
       <Stack direction="row" gap="2" aria-label="Status (one at a time)">
         {list.status.options.map((status) => (
-          <button key={status} type="button" className="tag" aria-pressed={list.status.isActive(status)} onClick={() => list.status.toggle(status)}>
+          <Tag as="button" key={status} aria-pressed={list.status.isActive(status)} onClick={() => list.status.toggle(status)}>
             {status}
-          </button>
+          </Tag>
         ))}
       </Stack>
       <Stack direction="row" gap="2" aria-label="Tags (all must match)">
         {list.tags.options.map((tag) => (
-          <button key={tag} type="button" className="tag" aria-pressed={list.tags.isActive(tag)} onClick={() => list.tags.toggle(tag)}>
+          <Tag as="button" key={tag} aria-pressed={list.tags.isActive(tag)} onClick={() => list.tags.toggle(tag)}>
             {tag}
-          </button>
+          </Tag>
         ))}
       </Stack>
 

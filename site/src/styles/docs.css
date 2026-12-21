@@ -356,14 +356,11 @@ code {
 
 .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 85%, #000); }
 
+/* The library's Tag brings the pill shape; these are this site's colours and size. */
 .tag {
-  padding: 0.15rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-full);
   background: var(--surface-solid);
   color: var(--foreground);
   font-size: var(--text-xs);
-  cursor: pointer;
 }
 
 .tag[aria-pressed="true"] {

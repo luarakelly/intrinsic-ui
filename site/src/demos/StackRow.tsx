@@ -1,4 +1,4 @@
-import { Stack } from "@luarakelly/intrinsic-ui";
+import { Stack, Tag } from "@luarakelly/intrinsic-ui";
 
 const tags = ["react", "layout", "css", "headless", "flexbox", "grid", "tokens", "a11y"];
 
@@ -8,7 +8,7 @@ export default function StackRow() {
   return (
     <Stack direction="row" gap="2">
       {tags.map((tag) => (
-        <span key={tag} className="tag">#{tag}</span>
+        <Tag key={tag}>#{tag}</Tag>
       ))}
     </Stack>
   );

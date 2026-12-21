@@ -1,5 +1,5 @@
 import {
-  Button, Card, Collection, Empty, Input, Pagination, Stack, Text,
+  Button, Card, Collection, Empty, Input, Pagination, Stack, Tag, Text,
   useFilter, usePagination, useSearch, useSort,
 } from "@luarakelly/intrinsic-ui";
 
@@ -43,15 +43,14 @@ export default function ListExplorer() {
 
       <Stack direction="row" gap="2" aria-label="Filter by tag">
         {allTags.map((tag) => (
-          <button
+          <Tag
+            as="button"
             key={tag}
-            type="button"
-            className="tag"
             aria-pressed={filter.isActive(tag)}
             onClick={() => { filter.toggle(tag); pages.reset(); }}
           >
             {tag}
-          </button>
+          </Tag>
         ))}
       </Stack>
 
