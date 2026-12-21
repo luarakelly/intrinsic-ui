@@ -90,11 +90,12 @@ function Preview({ config }: { config: Config }) {
   }
 
   if (config.kind === "sidebar") {
-    return (
-      <Stack direction="row" gap={gap}>
-        <Aside basis={`${config.sidebarWidth}rem`} grow={1} className="pg-sidebar">
+    const layout = (
+      <Stack direction="row" gap={gap} align={config.sidebarSticky ? "flex-start" : undefined}>
+        {/* in the preview the box scrolls, not the page, so stick to its top */}
+        <Aside sticky={config.sidebarSticky ? "0" : undefined} basis={`${config.sidebarWidth}rem`} grow={1} className="pg-sidebar">
           <Text as="strong">Sidebar</Text>
-          <Text className="muted">basis {config.sidebarWidth}rem</Text>
+          <Text className="muted">basis {config.sidebarWidth}rem{config.sidebarSticky ? " · sticky" : ""}</Text>
         </Aside>
         <Stack as="main" basis="0" grow={999} minWidth={`${config.contentMin}%`} className="pg-main">
           <Text as="strong">Main content</Text>
@@ -102,9 +103,14 @@ function Preview({ config }: { config: Config }) {
             Never narrower than {config.contentMin}% of the row. Make the frame narrower to see the
             sidebar move on top.
           </Text>
+          {config.sidebarSticky &&
+            Array.from({ length: 8 }, (_, i) => (
+              <Text key={i} className="muted">Scroll the preview: the sidebar stays in view ({i + 1}).</Text>
+            ))}
         </Stack>
       </Stack>
     );
+    return config.sidebarSticky ? <div style={{ maxHeight: "18rem", overflow: "auto" }}>{layout}</div> : layout;
   }
 
   return (
@@ -269,6 +275,7 @@ export default function Playground() {
           <>
             <Range label="Sidebar basis" value={config.sidebarWidth} min={6} max={24} format={(v) => `${v}rem`} onChange={set("sidebarWidth")} />
             <Range label="Content min width" value={config.contentMin} min={20} max={90} step={5} format={(v) => `${v}%`} onChange={set("contentMin")} />
+            <Check label="Sticky sidebar" checked={config.sidebarSticky} onChange={set("sidebarSticky")} />
           </>
         )}
 
