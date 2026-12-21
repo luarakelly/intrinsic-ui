@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Add:** `useReturn({ fallback })`: a back link that returns to the previous page when it is one of
+  yours (keeping scroll and filters), else goes to `fallback`. `back()` and `to(href)` for any trigger;
+  takes your router's `navigate`.
+- **Add:** a `@luarakelly/intrinsic-ui/dom` entry: the behaviours as plain functions with no React
+  (for Astro scripts or any page). Starts with `canGoBack()` and `goBack(fallback)`.
 - **Add:** `useHookCollection(items, steps)`: search, filter, sort and paginate one list in a single
   hook. Steps (`step.search`, `step.filter`, `step.sort`, `step.paginate`) run in order; any change
   sends the pagination after it back to page 1. Filters can be single-choice (`multiple: false`)

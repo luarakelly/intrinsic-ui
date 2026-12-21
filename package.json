@@ -35,6 +35,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "import": "./dist/dom.js"
+    },
     "./styles.css": "./dist/css/index.css",
     "./css/*": "./dist/css/*",
     "./package.json": "./package.json"

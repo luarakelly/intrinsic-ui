@@ -74,6 +74,7 @@ export * from "./patterns/hooks/useFilter";
 export * from "./patterns/hooks/useSort";
 export * from "./patterns/hooks/usePagination";
 export * from "./patterns/hooks/useResetOn";
+export * from "./patterns/hooks/useReturn";
 export * from "./patterns/hooks/useHookCollection";
 export {
   readPath,

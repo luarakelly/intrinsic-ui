@@ -2,7 +2,8 @@ import { cpSync } from "node:fs";
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ["src/index.ts"],
+  // index: the React components and hooks; dom: the same behaviours without React
+  entry: { index: "src/index.ts", dom: "src/dom/index.ts" },
   format: ["esm"],
   dts: true,
   sourcemap: true,
