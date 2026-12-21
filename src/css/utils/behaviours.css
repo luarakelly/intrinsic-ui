@@ -23,3 +23,12 @@
 @media (prefers-reduced-motion: reduce) {
   :where(.is-sticky, .hides-on-scroll) { transition: none; }
 }
+
+/* <TableOfContents>: indent nested items; the current one is marked [aria-current] */
+:where(.toc-link) {
+  display: block;
+  padding-inline-start: calc((var(--toc-depth, 1) - 1) * var(--space-3));
+}
+:where(.toc-link[aria-current]) {
+  font-weight: var(--weight-semibold);
+}

@@ -63,6 +63,7 @@ export * from "./patterns/static/StepItem";
 export * from "./patterns/interactive/FloatingCore";
 export * from "./patterns/interactive/Dropdown";
 export * from "./patterns/interactive/Pagination";
+export * from "./patterns/interactive/TableOfContents";
 
 /* ─── Hooks ──────────────────────────────────────────── */
 export * from "./patterns/hooks/useToggle";
@@ -78,6 +79,7 @@ export * from "./patterns/hooks/useResetOn";
 export * from "./patterns/hooks/useReturn";
 export * from "./patterns/hooks/useElementSize";
 export * from "./patterns/hooks/useHideOnScroll";
+export * from "./patterns/hooks/useScrollSpy";
 export * from "./patterns/hooks/useHookCollection";
 export {
   readPath,
