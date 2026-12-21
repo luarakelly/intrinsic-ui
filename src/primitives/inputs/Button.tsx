@@ -38,9 +38,14 @@ export type ButtonProps =
   | ButtonAsButton
   | ButtonAsAnchor;
 
+/**
+ * A button, or a link that looks like one with `as="a"`. Its default look (centred content, a
+ * small gap, touch-size height, no underline, no wrapping) comes from `:where(.button)` in the
+ * styles, so any class of yours wins. Only the props you pass (`gap`, `fullWidth`) are set inline.
+ */
 export function Button(props: ButtonProps) {
   const {
-    gap = "2",
+    gap,
 
     fullWidth = false,
 
@@ -50,27 +55,16 @@ export function Button(props: ButtonProps) {
     children,
   } = props;
 
-  const mergedStyle: React.CSSProperties = {
-    alignItems: "center",
+  const mergedStyle: React.CSSProperties | undefined =
+    gap !== undefined || fullWidth || style
+      ? {
+          ...(gap !== undefined && { gap: space(gap) }),
+          ...(fullWidth && { width: "100%" }),
+          ...style,
+        }
+      : undefined;
 
-    gap: space(gap),
-
-    width: fullWidth
-      ? "100%"
-      : undefined,
-
-    minHeight: "var(--size-touch)",
-
-    whiteSpace: "nowrap",
-
-    cursor: "pointer",
-
-    textDecoration: "none",
-
-    boxSizing: "border-box",
-
-    ...style,
-  };
+  const classes = ["button", "show-inline-flex", className].filter(Boolean).join(" ");
 
   // Strip the component's own props so they never reach the DOM as unknown attributes.
   if (props.as === "a") {
@@ -87,7 +81,7 @@ export function Button(props: ButtonProps) {
     return (
       <a
         {...anchorProps}
-        className={`show-inline-flex ${className ?? ""}`}
+        className={classes}
         style={mergedStyle}
       >
         {children}
@@ -110,7 +104,7 @@ export function Button(props: ButtonProps) {
     <button
       {...buttonProps}
       type={type ?? "button"}
-      className={`show-inline-flex ${className ?? ""}`}
+      className={classes}
       style={mergedStyle}
     >
       {children}

@@ -26,6 +26,11 @@ import feedbackCode from "../demos/FeedbackDemo.tsx?raw";
 Layout primitives accept an **`as`** prop to choose the rendered element, and pass any other
 HTML attribute (`id`, `aria-*`, `onClick`, …) through to it. `className` and `style` are merged.
 
+Their defaults (a column with a gap, a wrapping row, a one-column grid, …) come from the styles
+with zero specificity (`:where(.stack)`, `:where(.grid)`, …), so **your classes always win**:
+`className="gap-2"` or `className="hide"` just works. Only the props you pass are set inline, and
+those win over both.
+
 ## Stack
 
 The default layout: a one-dimensional flex container. It is a **column** unless you say otherwise.
@@ -124,6 +129,10 @@ An action, or a link with `as="a"`. It is an `inline-flex` row that centres its 
 `--size-touch` (2.75rem) tall, and defaults to `type="button"` so it never submits a form by
 accident.
 
+That default look comes from `:where(.button)` in the styles, with zero specificity, so your own
+classes always win: `className="gap-4"` or a hover underline just works. Only `gap` and
+`fullWidth`, when you pass them, are set inline.
+
 <Example code={buttonCode}>
   <ButtonDemo />
 </Example>
@@ -131,7 +140,7 @@ accident.
 | Prop | Type | Default |
 | --- | --- | --- |
 | `as` | `"button" \| "a"` | `"button"` |
-| `gap` | token `"0"`–`"9"` (between icon and label) | `"2"` |
+| `gap` | token `"0"`–`"9"` (between icon and label) | `--space-2`, from CSS |
 | `fullWidth` | `boolean` | `false` |
 | `type` | button type | `"button"` |
 

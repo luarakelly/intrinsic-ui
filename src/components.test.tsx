@@ -26,6 +26,18 @@ describe("Button", () => {
     expect(a.style.width).toBe("100%");
   });
 
+  it("leaves its default look to CSS, so the user's classes win", () => {
+    const { container } = render(<Button className="gap-4 underline">Go</Button>);
+    const button = container.querySelector("button")!;
+    expect(button.className).toBe("button show-inline-flex gap-4 underline");
+    expect(button.getAttribute("style")).toBeNull();
+  });
+
+  it("sets only the props you pass inline", () => {
+    const { container } = render(<Button gap="1">Go</Button>);
+    expect(container.querySelector("button")!.getAttribute("style")).toBe("gap: var(--space-1);");
+  });
+
   it("defaults to type=button so it never submits a form by accident", () => {
     const { container } = render(<Button>Go</Button>);
     expect(container.querySelector("button")!.getAttribute("type")).toBe("button");
@@ -81,10 +93,52 @@ describe("Stack wrapping", () => {
         <Stack wrap="wrap" data-testid="forced" />
       </>,
     );
-    const style = (id: string) => (container.querySelector(`[data-testid="${id}"]`) as HTMLElement).style;
-    expect(style("row").flexWrap).toBe("wrap");
-    expect(style("column").flexWrap).toBe("nowrap");
-    expect(style("forced").flexWrap).toBe("wrap");
+    const el = (id: string) => container.querySelector(`[data-testid="${id}"]`) as HTMLElement;
+    // the default wrapping comes from CSS: :where(.stack) does not wrap, :where(.stack-row) does
+    expect(el("row").className).toBe("flex stack stack-row");
+    expect(el("row").style.flexWrap).toBe("");
+    expect(el("column").className).toBe("flex stack");
+    expect(el("forced").style.flexWrap).toBe("wrap");
+  });
+});
+
+describe("defaults never override the user's classes", () => {
+  it("Stack, Flex, Grid and Text set no inline style unless a prop asks for one", async () => {
+    const { Stack } = await import("./primitives/layout/Stack");
+    const { Grid } = await import("./primitives/layout/Grid");
+    const { Text } = await import("./primitives/typography/Text");
+    const { container } = render(
+      <>
+        <Stack className="gap-2 hide" data-testid="stack" />
+        <Flex data-testid="flex" />
+        <Grid data-testid="grid" />
+        <Text truncate data-testid="text">Hi</Text>
+      </>,
+    );
+    for (const id of ["stack", "flex", "grid", "text"]) {
+      expect(container.querySelector(`[data-testid="${id}"]`)!.getAttribute("style")).toBeNull();
+    }
+    expect(container.querySelector('[data-testid="stack"]')!.className).toBe("flex stack gap-2 hide");
+    expect(container.querySelector('[data-testid="grid"]')!.className).toBe("grid");
+    expect(container.querySelector('[data-testid="text"]')!.className).toBe("text text-truncate");
+  });
+
+  it("the props you pass are still set inline", async () => {
+    const { Stack } = await import("./primitives/layout/Stack");
+    const { Grid } = await import("./primitives/layout/Grid");
+    const { container } = render(
+      <>
+        <Stack direction="row" gap="5" data-testid="stack" />
+        <Grid minColumnWidth="10rem" gap="2" fullWidth={false} data-testid="grid" />
+      </>,
+    );
+    const stack = (container.querySelector('[data-testid="stack"]') as HTMLElement).style;
+    expect(stack.flexDirection).toBe("row");
+    expect(stack.gap).toBe("var(--space-5)");
+    const grid = (container.querySelector('[data-testid="grid"]') as HTMLElement).style;
+    expect(grid.gridTemplateColumns).toBe("repeat(auto-fit, minmax(10rem, 1fr))");
+    expect(grid.gap).toBe("var(--space-2)");
+    expect(grid.width).toBe("auto");
   });
 });
 

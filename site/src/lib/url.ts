@@ -24,7 +24,6 @@ export const NAV = [
     title: "Components",
     items: [
       { href: "/primitives", label: "Primitives" },
-      { href: "/slots", label: "Slots" },
       { href: "/semantic-wrappers", label: "Semantic wrappers" },
       { href: "/patterns", label: "Patterns" },
       { href: "/hooks", label: "Hooks" },

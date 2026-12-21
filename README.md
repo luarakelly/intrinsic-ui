@@ -119,11 +119,6 @@ Most accept an `as` prop for polymorphism.
 | `Image` | Image |
 | `Loader`, `ProgressBar`, `Empty`, `ErrorState`, `Success`, `Toast` | Feedback states |
 
-### Slots
-
-Alignment helpers built on `Stack`: `Left`, `Center`, `Right`, `ColumnTop`, `ColumnCenter` and
-`ColumnBottom`.
-
 ### Semantic wrappers
 
 Meaningful names for common layout patterns. Each one extends `Stack` or `Grid`, so the layout

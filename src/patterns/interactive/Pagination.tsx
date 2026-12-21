@@ -1,4 +1,3 @@
-// Should I use slots here?
 // Add hability to style the buttons
 import * as React from "react";
 

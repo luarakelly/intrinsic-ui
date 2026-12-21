@@ -18,18 +18,18 @@ describe("sticky", () => {
       </>,
     );
     const [a, b, c] = [...container.children] as HTMLElement[];
-    expect(a.className).toBe("is-sticky mine");
+    expect(a.className).toBe("flex stack is-sticky mine");
     expect(a.style.getPropertyValue("--sticky-offset")).toBe("");
     expect(b.tagName).toBe("ASIDE");
     expect(b.style.getPropertyValue("--sticky-offset")).toBe("2rem");
-    expect(c.className).toBe("");
+    expect(c.className).toBe("flex stack");
   });
 
   it("a sticky Header sticks at 0 and publishes --sticky-top", () => {
     const ref = createRef<HTMLElement>();
     const { unmount } = render(<Header sticky hideOnScroll ref={ref}>h</Header>);
     expect(ref.current?.tagName).toBe("HEADER");
-    expect(ref.current?.className).toBe("is-sticky hides-on-scroll");
+    expect(ref.current?.className).toBe("flex stack is-sticky hides-on-scroll");
     expect(ref.current?.style.getPropertyValue("--sticky-offset")).toBe("0px");
     expect(ref.current?.getAttribute("data-hidden")).toBe("false");
     expect(document.documentElement.style.getPropertyValue("--sticky-top")).toBe("0px"); // jsdom has no layout

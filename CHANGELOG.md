@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+- **Fix:** `Flex`, `Stack`, `Grid` and `Text` (and so every wrapper built on them: `Header`,
+  `Aside`, `Card`, `Section`, `Collection`...) no longer override your classes. Their defaults
+  were inline styles, so a `gap-2`, a `hide` or a `flex-wrap` of yours never applied. The defaults
+  now come from `:where(.flex)`, `:where(.stack)`, `:where(.grid)` and `:where(.text)` in
+  `styles.css` (also `css/utils/primitives.css`); only the props you pass are set inline, and
+  those still win. Load `styles.css`: without it, these components get no default layout.
+- **Fix:** `Button` no longer overrides your classes. Its default look (centred content, a small gap,
+  touch-size height, no underline, no wrapping) used to be inline styles, which beat any class, so
+  a `gap-4` or a hover underline of yours never applied. It now comes from `:where(.button)` in
+  `styles.css` (also `css/utils/buttons.css`); only the `gap` and `fullWidth` you pass are inline.
+- **Remove:** the slot components `Left`, `Center`, `Right`, `ColumnTop`, `ColumnCenter` and
+  `ColumnBottom`, and their docs page. Nothing in the library used them, and each was a `Stack`
+  with preset props. Use `Stack` with the same props instead: `Left` was
+  `<Stack direction="row" align="center" shrink={0} minWidth={0}>`, `Center` added `grow={1}`
+  and `justify="center"`, `Right` added `justify="flex-end"`, and the column ones were
+  `<Stack direction="column">` with `justify` or `grow={1}`.
+
 ## 0.2.0
 
 - **Add:** `useInstallPWA()`: whether and how the site can be installed as an app (`status`:

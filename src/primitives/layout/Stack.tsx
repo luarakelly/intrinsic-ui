@@ -19,14 +19,14 @@ export type StackProps = Omit<
 };
 
 export const Stack = React.forwardRef(function Stack({
-  direction = "column",
-  gap = "3",
+  direction,
+  gap,
   align,
   justify,
   wrap,
   grow,
   shrink,
-  minWidth = "0",
+  minWidth,
   as,
   sticky,
   className,
@@ -41,15 +41,21 @@ export const Stack = React.forwardRef(function Stack({
       gap={gap}
       align={align}
       justify={justify}
-      // Rows wrap by default: that is what makes them adapt. Columns don't:
-      // wrapping a column has no benefit, and a multi-line flex container
-      // sizes children to their content, so a long code line or URL would
-      // push the whole column wider than its container.
-      wrap={wrap ?? (direction === "row" ? "wrap" : "nowrap")}
+      // The defaults (a column, gap 3, no wrap; a row wraps) come from :where(.stack) and
+      // :where(.stack-row) in the styles, so the user's classes win. Rows wrap by default:
+      // that is what makes them adapt. Columns don't: wrapping a column has no benefit, and a
+      // multi-line flex container sizes children to their content, so a long code line or URL
+      // would push the whole column wider than its container.
+      wrap={wrap}
       grow={grow}
       shrink={shrink}
       minWidth={minWidth}
-      className={[sticky !== undefined && sticky !== false && "is-sticky", className].filter(Boolean).join(" ") || undefined}
+      className={[
+        "stack",
+        direction === "row" && "stack-row",
+        sticky !== undefined && sticky !== false && "is-sticky",
+        className,
+      ].filter(Boolean).join(" ")}
       style={
         typeof sticky === "string"
           ? ({ "--sticky-offset": sticky === "0" ? "0px" : sticky, ...style } as React.CSSProperties)
