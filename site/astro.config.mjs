@@ -23,6 +23,7 @@ export default defineConfig({
       // The docs always show the library's current source, not a published build.
       alias: [
         { find: /^@luarakelly\/intrinsic-ui$/, replacement: lib("index.ts") },
+        { find: /^@luarakelly\/intrinsic-ui\/dom$/, replacement: lib("dom/index.ts") },
         { find: /^@luarakelly\/intrinsic-ui\/styles\.css$/, replacement: lib("css/index.css") },
       ],
       dedupe: ["react", "react-dom"],

@@ -8,6 +8,10 @@ import ListExplorer from "../demos/ListExplorer";
 import explorerCode from "../demos/ListExplorer.tsx?raw";
 import ToggleDemo from "../demos/ToggleDemo";
 import toggleCode from "../demos/ToggleDemo.tsx?raw";
+import CollectionDemo from "../demos/CollectionDemo";
+import collectionDemoCode from "../demos/CollectionDemo.tsx?raw";
+import NavigationHooksDemo from "../demos/NavigationHooksDemo";
+import navigationHooksDemoCode from "../demos/NavigationHooksDemo.tsx?raw";
 
 The data hooks take an array and return a new one, so they chain: search, then filter, then sort,
 then paginate. Each one only re-computes when its inputs change.
@@ -64,6 +68,10 @@ const {
 
 The four list hooks in one, on one list. Steps run in the order you write them, each on the
 result of the one before, and any change sends the pagination after it back to page 1.
+
+<Example code={collectionDemoCode}>
+  <CollectionDemo client:visible />
+</Example>
 
 ```tsx
 import { step, useHookCollection } from "@luarakelly/intrinsic-ui";
@@ -129,6 +137,10 @@ const back = useReturn({ fallback: "/blog/" });
 
 With a router, pass its `navigate`: `useReturn({ fallback: "/blog", navigate })`.
 
+<Example code={navigationHooksDemoCode}>
+  <NavigationHooksDemo client:visible />
+</Example>
+
 ### useScrollSpy
 
 ```ts
@@ -136,7 +148,8 @@ const active = useScrollSpy(["intro", "setup", "usage"]); // the id being read
 ```
 
 The current section is the last heading past the reading line, 30% down the viewport
-(`{ line: 0.3 }`). [`TableOfContents`](/intrinsic-ui/patterns) uses it.
+(`{ line: 0.3 }`). For headings inside a scrolling panel or dialog, pass `{ root: panelRef }`.
+[`TableOfContents`](/intrinsic-ui/patterns) uses it.
 
 ### useHideOnScroll and useElementSize
 

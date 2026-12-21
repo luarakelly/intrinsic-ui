@@ -16,6 +16,10 @@ import StepsRow from "../demos/StepsRow";
 import stepsRowCode from "../demos/StepsRow.tsx?raw";
 import SidebarLayout from "../demos/SidebarLayout";
 import sidebarCode from "../demos/SidebarLayout.tsx?raw";
+import StickyDemo from "../demos/StickyDemo";
+import stickyDemoCode from "../demos/StickyDemo.tsx?raw";
+import FormFieldDemo from "../demos/FormFieldDemo";
+import formFieldDemoCode from "../demos/FormFieldDemo.tsx?raw";
 
 Every wrapper extends `Stack` or `Grid`, so it accepts all of that primitive's props. What it adds
 is a **name** that says what the block is, and the **right element** for accessibility.
@@ -72,6 +76,10 @@ distance yourself: `sticky="0"`, `sticky="2rem"`.
 
 The defaults are zero-specificity CSS (`.is-sticky`, `.hides-on-scroll`), so your classes win.
 
+<Example code={stickyDemoCode}>
+  <StickyDemo />
+</Example>
+
 ## Aside and Article
 
 The sidebar layout from [Concepts](/intrinsic-ui/concepts), with the semantic elements:
@@ -85,6 +93,10 @@ The sidebar layout from [Concepts](/intrinsic-ui/concepts), with the semantic el
 A label, one control, a hint and an error, connected for screen readers: the label points at the
 control, the hint and error describe it (`aria-describedby`), an error marks it `aria-invalid`,
 and `required` reaches the control.
+
+<Example code={formFieldDemoCode}>
+  <FormFieldDemo client:visible />
+</Example>
 
 ```tsx
 <FormField label="Email" hint="We never share it." error={errors.email} required>
