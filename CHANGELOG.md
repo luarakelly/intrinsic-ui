@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Fix:** the border classes work on their own. `.border-t`, `.border-b`, `.border-2`, … only set a
+  width and drew nothing, because no border style was set; the reset now gives every element a
+  solid style and `--border-color`, at zero width. `.border` no longer overrides `.border-dashed` /
+  `.border-dotted` or the border colour your CSS sets.
+- **Fix:** `--border-color` defaults to a faint tint of the text colour (like `.divider`) instead of
+  the full text colour, which drew white borders on dark themes. Set it to your theme:
+  `--border-color: var(--border);`
+
 ## 0.1.1
 
 - **Fix:** a column `Stack` no longer wraps by default. Wrapping a column had no benefit, and it
