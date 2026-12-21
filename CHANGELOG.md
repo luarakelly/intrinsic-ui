@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Add:** `useHookCollection(items, steps)`: search, filter, sort and paginate one list in a single
+  hook. Steps (`step.search`, `step.filter`, `step.sort`, `step.paginate`) run in order; any change
+  sends the pagination after it back to page 1. Filters can be single-choice (`multiple: false`)
+  and list their `options` for chips; `reset()` clears everything.
+- **Add:** the list operations as plain functions: `searchItems`, `filterItems`, `sortItems`,
+  `pageItems`, `compareValues`, `readPath`. `useSearch`, `useFilter`, `useSort` and
+  `usePagination` now use them; `useFilter` also reads dotted keys.
 - **Add:** `useResetOn(deps, fn)`: runs `fn` when one of `deps` changes, never on the first render
   (e.g. back to page 1 when the search changes). StrictMode-safe.
 - **Add:** `Flex` and `Stack` forward their `ref` to the rendered element (React 18 too), so hooks

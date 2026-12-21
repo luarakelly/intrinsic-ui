@@ -1,5 +1,7 @@
 import { useState, useMemo } from "react";
 
+import { searchItems } from "./listOps";
+
 /**
  * Filters an array of items by a search query against specified keys.
  *
@@ -24,25 +26,10 @@ export function useSearch<T extends Record<string, any>>({
 }) {
   const [query, setQuery] = useState("");
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return items;
-
-    return items.filter((item) =>
-      keys.some((key) => {
-        // support dot notation: "profile.name"
-        const value = String(key)
-          .split(".")
-          .reduce((obj, k) => obj?.[k], item as any);
-
-        if (Array.isArray(value)) {
-          return value.some((v) => String(v).toLowerCase().includes(q));
-        }
-
-        return String(value ?? "").toLowerCase().includes(q);
-      })
-    );
-  }, [items, query, keys]);
+  const results = useMemo(
+    () => searchItems(items, query, keys as string[]),
+    [items, query, keys],
+  );
 
   function clear() {
     setQuery("");
