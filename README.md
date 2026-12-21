@@ -142,7 +142,8 @@ props work the same across all of them.
 The only layer that may own state.
 
 - **Static:** `StepItem`, a single step in a timeline or roadmap
-- **Interactive:** `Dropdown` (handles click-outside and Escape), `FloatingCore`, `Pagination`
+- **Interactive:** `Dropdown` (handles click-outside and Escape), `FloatingCore`, `Pagination`,
+  `TableOfContents`, `Modal` (an overlay for any content, on the native `<dialog>`)
 - **Hooks:**
   - `useSearch`: fuzzy search over a keyed dataset
   - `useFilter`: multi-key tag filtering in `and` / `or` mode

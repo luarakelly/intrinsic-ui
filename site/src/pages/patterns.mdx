@@ -8,6 +8,8 @@ import DropdownDemo from "../demos/DropdownDemo";
 import dropdownCode from "../demos/DropdownDemo.tsx?raw";
 import PaginationDemo from "../demos/PaginationDemo";
 import paginationCode from "../demos/PaginationDemo.tsx?raw";
+import ModalDemo from "../demos/ModalDemo";
+import modalCode from "../demos/ModalDemo.tsx?raw";
 import TocDemo from "../demos/TocDemo";
 import tocDemoCode from "../demos/TocDemo.tsx?raw";
 
@@ -44,6 +46,37 @@ under the trigger, aligned left or right.
 | `contentRole` | ARIA role, e.g. `"menu"`, `"tooltip"` | |
 
 Plus `trigger`, `content`, `open`, `defaultOpen` and `onOpenChange`, as on `Dropdown`.
+
+## Modal
+
+An overlay that shows whatever you pass as children (a form, an image, a card) on top of the page.
+It is the browser's own `<dialog>`, opened with `showModal()`, so the browser handles the hard parts:
+- the modal sits above everything, so it needs no `z-index` and no portal
+- focus moves inside it
+- the page behind it can't be clicked or reached with Tab
+- focus goes back to the button that opened it
+
+Escape and a click on the backdrop call `onClose`. You hold the `open` state, for example with
+[`useToggle`](/intrinsic-ui/hooks).
+
+<Example code={modalCode}>
+  <ModalDemo client:visible />
+</Example>
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `open` | `boolean` | required | |
+| `onClose` | `() => void` | required | called on Escape, a backdrop click, or a `<form method="dialog">` |
+| `closeOnBackdrop` | `boolean` | `true` | |
+| `closeOnEscape` | `boolean` | `true` | |
+| `children` | `ReactNode` | | anything |
+| `aria-label`, `aria-labelledby` | `string` | | name it for screen readers |
+| `className`, `style` | | | |
+
+Its default look comes from `:where(.modal)`, which is a centred box up to 40rem wide, with a
+backdrop. While it is open, the page behind it doesn't scroll. The padding is on the inner
+`.modal-content`, so a click on the padding doesn't count as a backdrop click. Any class of
+yours wins.
 
 ## Pagination
 

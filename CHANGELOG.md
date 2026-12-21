@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Add:** `Modal`: an overlay that shows any children on top of the page. It is the native
+  `<dialog>` opened with `showModal()`, so focus moves in, the page behind is inert (no clicks,
+  Tab never reaches it), and focus returns to the opener. Escape, a backdrop click or a `<form method="dialog">` call
+  `onClose`; you own `open`. Default look in `:where(.modal)` (`css/utils/overlays.css`); the
+  page does not scroll behind it.
+
 ## 0.3.1
 
 - **Fix:** the wrappers' own defaults no longer override your classes either: `List` (a column,
