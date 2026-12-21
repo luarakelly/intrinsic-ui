@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- **Fix:** the `hidden` attribute hides `Stack`, `Flex`, `Grid` and everything built on them.
+  Their inline `display` used to win over the browser's `[hidden]` rule.
+- **Add:** margin utilities on the spacing scale: `.m-*`, `.mx-*`, `.my-*`, `.mt-*`, `.mr-*`,
+  `.mb-*`, `.ml-*` (`0`–`9`). Before, only `.mx-auto` / `.my-auto` existed, so classes like `mt-4`
+  silently did nothing.
+- **Fix:** the border classes work on their own. `.border-t`, `.border-b`, `.border-2`, … only set a
+  width and drew nothing, because no border style was set; the reset now gives every element a
+  solid style and `--border-color`, at zero width. `.border` no longer overrides `.border-dashed` /
+  `.border-dotted` or the border colour your CSS sets.
+- **Fix:** `--border-color` defaults to a faint tint of the text colour (like `.divider`) instead of
+  the full text colour, which drew white borders on dark themes. Set it to your theme:
+  `--border-color: var(--border);`
+
 ## 0.1.1
 
 - **Fix:** a column `Stack` no longer wraps by default. Wrapping a column had no benefit, and it

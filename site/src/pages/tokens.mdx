@@ -50,7 +50,9 @@ real tokens; resize the window to watch them change.
 | `--space-4` … `--space-6` | 1rem → 3rem (between components) |
 | `--space-7` … `--space-9` | 3rem → 8rem (between page sections) |
 
-Utility classes: `.gap-1`–`.gap-9`, `.p-*`, `.px-*`, `.py-*`.
+Utility classes: `.gap-1`–`.gap-9`; padding `.p-*`, `.px-*`, `.py-*`, `.pt-*`, `.pr-*`, `.pb-*`, `.pl-*`;
+margin `.m-*`, `.mx-*`, `.my-*`, `.mt-*`, `.mr-*`, `.mb-*`, `.ml-*` (all `0`–`9`), plus `.mx-auto` and `.my-auto`.
+Prefer a parent's `gap` for space between siblings; margins are for one-off space.
 
 ## Minimum widths: `--min-w-*`
 
@@ -85,7 +87,7 @@ Plus `.truncate` and `.text-break`.
 | --- | --- |
 | Touch target | `--size-touch` (2.75rem, the minimum `Button` height) |
 | Radius | `--radius-sm` / `md` / `lg` / `full`, classes `.rounded-*` |
-| Borders | `--border-0` … `--border-4`, classes `.border`, `.border-t`, … |
+| Borders | `--border-0` … `--border-4`, classes `.border`, `.border-t`, `.border-dashed`, … (they set the width; the style is solid unless you change it) |
 | Motion | `--duration-fast` / `normal` / `slow`, `--ease-*` |
 | Z-index | `--z-base`, `--z-dropdown`, `--z-sticky`, `--z-modal`, `--z-toast` |
 | Shadows | `--shadow-xs` … `--shadow-2xl`, classes `.shadow-*` |
@@ -110,6 +112,7 @@ The library ships no colours. A few primitives read these variables, so define t
 | `--danger` | `ErrorState` |
 | `--foreground`, `--foreground-muted` | `Loader`, `Toast`, `Empty` |
 | `--border` | `Loader` |
+| `--border-color` | the `.border*` classes; defaults to a faint tint of the text colour, so set it to your border colour: `--border-color: var(--border);` |
 | `--surface-solid`, `--surface-hover` | `Toast`, `ProgressBar` track |
 | `--shadow-card` | `Toast` |
 | `--font-sans` | feedback components |
@@ -122,6 +125,7 @@ The library ships no colours. A few primitives read these variables, so define t
   --surface-solid: #fff;
   --surface-hover: #f0f0f5;
   --border: #e2e2ea;
+  --border-color: var(--border);
   --accent: #4f46e5;
   --danger: #dc2626;
   --shadow-card: 0 4px 12px rgb(0 0 0 / 0.08);

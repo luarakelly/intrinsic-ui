@@ -17,6 +17,7 @@
   --surface-solid: #ffffff;
   --surface-hover: #f0f0f5;
   --border: #e2e2ea;
+  --border-color: var(--border);
   --accent: #4f46e5;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --danger: #dc2626;

@@ -27,8 +27,9 @@
   --border-style-dashed: dashed;
   --border-style-dotted: dotted;
 
-  /* generic fallback color */
-  --border-color: currentColor;
+  /* default border colour: a faint tint of the text colour, like .divider.
+     Set it to your theme's border colour, e.g. --border-color: var(--border); */
+  --border-color: color-mix(in srgb, currentColor 20%, transparent);
 }
 
 /*rounded*/
@@ -70,10 +71,3 @@
 .border-dashed {border-style: dashed;}
 .border-dotted {border-style: dotted;}
 .border-none {border-style: none;}
-
-.border {
-  border:
-    var(--border-1)
-    solid
-    var(--border-color);
-}
