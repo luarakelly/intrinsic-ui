@@ -12,6 +12,7 @@
 export * from "./types/cssTokens";
 export { space, minWidth } from "./utils/cssTokensResolver";
 export * from "./utils/portal";
+export { mergeRefs } from "./utils/mergeRefs";
 
 /* ─── Primitives: layout ─────────────────────────────── */
 export * from "./primitives/layout/Flex";
@@ -75,6 +76,8 @@ export * from "./patterns/hooks/useSort";
 export * from "./patterns/hooks/usePagination";
 export * from "./patterns/hooks/useResetOn";
 export * from "./patterns/hooks/useReturn";
+export * from "./patterns/hooks/useElementSize";
+export * from "./patterns/hooks/useHideOnScroll";
 export * from "./patterns/hooks/useHookCollection";
 export {
   readPath,

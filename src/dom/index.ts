@@ -6,3 +6,5 @@
  * Each one that listens to something returns a function that stops it.
  */
 export * from "./navigation";
+export * from "./size";
+export * from "./scroll";

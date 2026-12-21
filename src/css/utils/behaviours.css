@@ -1,0 +1,25 @@
+/* behaviours.css
+   Defaults for the behaviour props (sticky, hideOnScroll). Zero specificity (:where), so any
+   class of yours wins. */
+
+/* <Stack sticky>: sticks just under a sticky Header (which publishes --sticky-top),
+   or at the offset given as sticky="…" (set inline as --sticky-offset). */
+:where(.is-sticky) {
+  position: sticky;
+  top: var(--sticky-offset, var(--sticky-top, 0px));
+  z-index: var(--z-sticky);
+  transition: top var(--duration-slow) var(--ease-standard);
+}
+
+/* <Header hideOnScroll>: slides up while scrolling down, back while scrolling up,
+   and whenever something inside it has keyboard focus. */
+:where(.hides-on-scroll) {
+  transition: transform var(--duration-slow) var(--ease-standard);
+}
+:where(.hides-on-scroll[data-hidden="true"]:not(:focus-within)) {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.is-sticky, .hides-on-scroll) { transition: none; }
+}

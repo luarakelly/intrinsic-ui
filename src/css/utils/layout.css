@@ -38,7 +38,7 @@
   flex: 1 1 auto;
   min-height: 0;
 }
-/* sticky (used by the Header and Aside `sticky` prop) */
+/* sticky utilities (the `sticky` prop uses .is-sticky, in behaviours.css) */
 .sticky {position: sticky;}
 .top-0 {top: 0;}
 .z-sticky {z-index: var(--z-sticky);}

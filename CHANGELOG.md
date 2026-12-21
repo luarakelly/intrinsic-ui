@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Add:** a `sticky` prop on `Stack` (and so on everything built on it): `sticky` keeps the element
+  just under a sticky `Header`, `sticky="2rem"` at that distance from the top. `Aside sticky` now
+  sticks under the header instead of behind it; use `sticky="0"` for the old behaviour.
+- **Add:** `Header hideOnScroll`: slides away while scrolling down, back on scroll up or keyboard
+  focus. A sticky `Header` publishes its height as `--sticky-top` (0 while hidden).
+- **Add:** `useElementSize(ref, { cssVar })` and `useHideOnScroll()`, and as plain functions in
+  `/dom`: `observeSize`, `publishHeight`, `hideOnScroll`. `Header` and `Aside` forward refs;
+  `mergeRefs` combines refs.
 - **Add:** `useReturn({ fallback })`: a back link that returns to the previous page when it is one of
   yours (keeping scroll and filters), else goes to `fallback`. `back()` and `to(href)` for any trigger;
   takes your router's `navigate`.
