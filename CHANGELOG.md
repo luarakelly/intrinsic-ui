@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Fix:** `Empty`, `ErrorState`, `Success` and `Toast` no longer override your classes. They set
+  their font, colour, padding and alignment inline, so a class like `font-mono` or `text-left` had
+  no effect. The font is now inherited from the surrounding text, and the other defaults come from
+  zero-specificity CSS (`.empty-state`, `.error-state`, `.success-state`, `.toast`), so any class
+  wins. The `style` prop still works.
+
 ## 0.1.2
 
 - **Fix:** the `hidden` attribute hides `Stack`, `Flex`, `Grid` and everything built on them.

@@ -7,16 +7,8 @@ export function Error({ className, style, children, ...props }: ErrorProps) {
     <div
       role="alert"
       {...props}
-      className={className}
-      style={{
-        padding: "var(--space-4)",
-        border: "1px solid var(--danger)",
-        borderRadius: "var(--radius-md)",
-        background: "color-mix(in srgb, var(--danger) 10%, transparent)",
-        color: "var(--danger)",
-        fontFamily: "var(--font-sans)",
-        ...style,
-      }}
+      className={["error-state", className].filter(Boolean).join(" ")}
+      style={style}
     >
       {children}
     </div>

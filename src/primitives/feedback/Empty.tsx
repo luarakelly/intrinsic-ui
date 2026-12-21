@@ -6,13 +6,8 @@ export function Empty({ className, style, children, ...props }: EmptyProps) {
   return (
     <div
       {...props}
-      className={className}
-      style={{
-        textAlign: "center",
-        color: "var(--foreground-muted)",
-        fontFamily: "var(--font-sans)",
-        ...style,
-      }}
+      className={["empty-state", className].filter(Boolean).join(" ")}
+      style={style}
     >
       {children}
     </div>

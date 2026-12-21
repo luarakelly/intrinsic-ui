@@ -7,16 +7,8 @@ export function Success({ className, style, children, ...props }: SuccessProps) 
     <div
       role="status"
       {...props}
-      className={className}
-      style={{
-        padding: "var(--space-4)",
-        border: "1px solid var(--accent)",
-        borderRadius: "var(--radius-md)",
-        background: "color-mix(in srgb, var(--accent) 10%, transparent)",
-        color: "var(--accent)",
-        fontFamily: "var(--font-sans)",
-        ...style,
-      }}
+      className={["success-state", className].filter(Boolean).join(" ")}
+      style={style}
     >
       {children}
     </div>

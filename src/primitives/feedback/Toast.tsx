@@ -8,16 +8,8 @@ export function Toast({ className, style, children, ...props }: ToastProps) {
       role="status"
       aria-live="polite"
       {...props}
-      className={className}
-      style={{
-        padding: "var(--space-4)",
-        borderRadius: "var(--radius-md)",
-        background: "var(--surface-solid)",
-        color: "var(--foreground)",
-        boxShadow: "var(--shadow-card)",
-        fontFamily: "var(--font-sans)",
-        ...style,
-      }}
+      className={["toast", className].filter(Boolean).join(" ")}
+      style={style}
     >
       {children}
     </div>

@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 
+import { Empty } from "./primitives/feedback/Empty";
+import { Error as ErrorState } from "./primitives/feedback/Error";
+import { Success } from "./primitives/feedback/Success";
+import { Toast } from "./primitives/feedback/Toast";
 import { Button } from "./primitives/inputs/Button";
 import { Collection } from "./semantic-wrappers/Collection";
 import { Section } from "./semantic-wrappers/Section";
@@ -78,5 +82,31 @@ describe("Stack wrapping", () => {
     expect(style("row").flexWrap).toBe("wrap");
     expect(style("column").flexWrap).toBe("nowrap");
     expect(style("forced").flexWrap).toBe("wrap");
+  });
+});
+
+describe("feedback components", () => {
+  it("set no inline styles, so the user's classes win", () => {
+    const { container } = render(
+      <>
+        <Empty className="font-mono">a</Empty>
+        <ErrorState className="font-mono">b</ErrorState>
+        <Success className="font-mono">c</Success>
+        <Toast className="font-mono">d</Toast>
+      </>,
+    );
+    const els = [...container.children] as HTMLElement[];
+    expect(els.map((el) => el.className)).toEqual([
+      "empty-state font-mono",
+      "error-state font-mono",
+      "success-state font-mono",
+      "toast font-mono",
+    ]);
+    for (const el of els) expect(el.getAttribute("style")).toBeNull();
+  });
+
+  it("still apply the style prop", () => {
+    const { container } = render(<Empty style={{ textAlign: "left" }}>x</Empty>);
+    expect((container.firstChild as HTMLElement).style.textAlign).toBe("left");
   });
 });
