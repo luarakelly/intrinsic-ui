@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - **Add:** `useInstallPWA()`: whether and how the site can be installed as an app (`status`:
   `prompt`, `ios`, `manual` or `installed`) and `install()`. `/dom` has `installPromptScript` for an
