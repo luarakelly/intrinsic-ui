@@ -9,8 +9,8 @@ export type CollectionProps = GridProps;
  * so the markup stays a valid list for screen readers.
  */
 export function Collection({
-  minColumnWidth = "18rem",
-  gap = "4",
+  minColumnWidth,
+  gap,
   className,
   children,
   ...props
@@ -19,7 +19,7 @@ export function Collection({
     if (React.isValidElement(child) && child.type === "li") return child;
     const key = React.isValidElement(child) && child.key != null ? child.key : index;
     return (
-      <li key={key} style={{ minWidth: 0, listStyle: "none" }}>
+      <li key={key}>
         {child}
       </li>
     );
@@ -30,7 +30,9 @@ export function Collection({
       as="ul"
       minColumnWidth={minColumnWidth}
       gap={gap}
-      className={className}
+      // the default columns (at least 18rem each) and the items' look come from
+      // :where(.collection) in the styles, so your classes win
+      className={["collection", className].filter(Boolean).join(" ")}
       {...props}
     >
       {items}

@@ -9,8 +9,8 @@ export type StepsProps =
   };
 
 export function Steps({
-  direction = "column",
-  gap = "0",
+  direction,
+  gap,
   connector,
   connectorClassName,
   children,
@@ -24,10 +24,8 @@ export function Steps({
       as="ol"
       direction={direction}
       gap={gap}
-      className={
-        [className,]
-        .filter(Boolean)
-        .join(" ")}
+      // a column with no gap by default, from :where(.steps), so your classes win
+      className={["steps", className].filter(Boolean).join(" ")}
       {...props}
     >
       {items.map((child, index) => {
@@ -42,7 +40,7 @@ export function Steps({
           child as React.ReactElement<any>,
           {
             isLast,
-            direction,
+            direction: direction ?? "column",
             connector,
             connectorClassName,
           }

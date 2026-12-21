@@ -1,0 +1,44 @@
+/* wrappers.css
+   Defaults for the semantic wrappers and Image. Zero specificity (:where), so any class of yours
+   wins. The props you pass are set inline and win over both. Loaded after primitives.css, whose
+   rules have the same specificity. */
+
+:where(.list) {
+  gap: var(--space-4);
+}
+
+:where(.navigation) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+:where(.collection) {
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+:where(.collection > li) {
+  min-width: 0;
+  list-style: none;
+}
+
+:where(.hero) {
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  align-items: center;
+  gap: var(--space-8);
+}
+
+:where(.steps) {
+  gap: 0;
+}
+
+:where(.form-field) {
+  gap: var(--space-1);
+}
+
+:where(.image) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  box-sizing: border-box;
+}

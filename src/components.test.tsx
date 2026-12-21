@@ -182,3 +182,39 @@ describe("refs", () => {
     expect(stack.current?.tagName).toBe("SECTION");
   });
 });
+
+describe("wrappers leave their defaults to CSS", () => {
+  it("List, Navigation, Collection, Hero, Steps, Section and Image set no inline style by default", async () => {
+    const { List } = await import("./semantic-wrappers/List");
+    const { Navigation } = await import("./semantic-wrappers/Navigation");
+    const { Hero } = await import("./semantic-wrappers/Hero");
+    const { Steps } = await import("./semantic-wrappers/Steps");
+    const { Image } = await import("./primitives/media/Image");
+    const { container } = render(
+      <>
+        <List data-testid="list" className="mine" />
+        <Navigation data-testid="navigation" />
+        <Collection data-testid="collection">
+          <span>a</span>
+        </Collection>
+        <Hero data-testid="hero" />
+        <Steps data-testid="steps" />
+        <Section data-testid="section" />
+        <Image data-testid="image" src="/a.png" alt="" />
+      </>,
+    );
+    for (const id of ["list", "navigation", "collection", "hero", "steps", "section", "image"]) {
+      expect(container.querySelector(`[data-testid="${id}"]`)!.getAttribute("style"), id).toBeNull();
+    }
+    expect(container.querySelector('[data-testid="collection"] > li')!.getAttribute("style")).toBeNull();
+    expect(container.querySelector('[data-testid="list"]')!.className).toBe("flex stack list mine");
+  });
+
+  it("a column Navigation does not wrap", async () => {
+    const { Navigation } = await import("./semantic-wrappers/Navigation");
+    const { container } = render(<Navigation direction="column" />);
+    const nav = container.querySelector("nav")!;
+    expect(nav.style.flexDirection).toBe("column");
+    expect(nav.style.flexWrap).toBe("nowrap");
+  });
+});

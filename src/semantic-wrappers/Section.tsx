@@ -9,7 +9,6 @@ export function Section({
   return (
     <Grid
       as="section"
-      fullWidth
       className={className}
       {...props}
     />

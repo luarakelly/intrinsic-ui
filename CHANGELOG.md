@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Fix:** the wrappers' own defaults no longer override your classes either: `List` (a column,
+  gap 4), `Navigation` (a wrapping, centred row, gap 4), `Collection` (columns of at least 18rem,
+  and its `<li>`s), `Hero` (columns of at least 20rem, centred, gap 8), `Steps` (no gap),
+  `FormField` (gap 1), `Section` (full width) and `Image` (block, `max-width: 100%`,
+  `height: auto`). They were passed as props, so they ended up inline. They now come from
+  `css/utils/wrappers.css`; the props you pass are still inline.
+
 ## 0.3.0
 
 - **Fix:** `Flex`, `Stack`, `Grid` and `Text` (and so every wrapper built on them: `Header`,

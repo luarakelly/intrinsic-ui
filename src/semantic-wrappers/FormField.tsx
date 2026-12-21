@@ -43,7 +43,7 @@ export function FormField({
   required,
   controlId,
   children,
-  gap = "1",
+  gap,
   className,
   ...props
 }: FormFieldProps) {
