@@ -7,7 +7,7 @@ import { Button, Card, Collection, Section, Stack, Text } from "../src/index";
 describe("package entry", () => {
   it("exports every layer from the root", () => {
     for (const name of [
-      "Stack", "Flex", "Grid", "Container", "Text", "Button", "Input", "Image",
+      "Stack", "Flex", "Grid", "Container", "Text", "Tag", "Button", "Input", "Image",
       "ErrorState", "Loader",
       "Section", "Card", "Collection", "Article", "Navigation", "Steps",
       "StepItem", "Dropdown", "Pagination", "Modal",

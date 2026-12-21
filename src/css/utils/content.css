@@ -1,0 +1,40 @@
+/* content.css
+   Default looks for Tag and Table. Zero specificity (:where), so any class of yours wins. No font
+   family is set: they use the font around them. */
+
+/* ─── Tag ─────────────────────────────────────────────── */
+
+:where(.tag) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.125em 0.625em;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  white-space: nowrap;
+  list-style: none;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* The reset's `button` and `a` rules (one element each) would beat :where(.tag): match them with
+   the same specificity, later in the cascade. A class of yours still wins. */
+button:where(.tag),
+a:where(.tag) {
+  padding: 0.125em 0.625em;
+  border: 1px solid var(--border-color);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* A pressed filter chip, or the current item. */
+:where(.tag[aria-pressed="true"], .tag[aria-current]:not([aria-current="false"])) {
+  border-color: var(--accent, currentColor);
+  background: color-mix(in srgb, var(--accent, currentColor) 15%, transparent);
+}

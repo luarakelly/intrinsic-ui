@@ -22,6 +22,7 @@ export * from "./primitives/layout/Container";
 
 /* ─── Primitives: content & inputs ───────────────────── */
 export * from "./primitives/typography/Text";
+export * from "./primitives/typography/Tag";
 export * from "./primitives/media/Image";
 export * from "./primitives/inputs/Button";
 export * from "./primitives/inputs/Input";

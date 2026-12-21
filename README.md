@@ -114,6 +114,7 @@ Most accept an `as` prop for polymorphism.
 | `Grid` | Two-dimensional layout; `minColumnWidth` gives auto-fit columns |
 | `Container` | Width-constrained content area |
 | `Text` | Semantic typography (`span`, `p`, `h1`–`h6`, …) with `truncate` |
+| `Tag` | A small label; a filter chip as a button with `aria-pressed` |
 | `Button` | Action, or link with `as="a"`; defaults to `type="button"` |
 | `Input` | Form input |
 | `Image` | Image |

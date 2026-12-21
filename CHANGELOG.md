@@ -7,6 +7,9 @@
   Tab never reaches it), and focus returns to the opener. Escape, a backdrop click or a `<form method="dialog">` call
   `onClose`; you own `open`. Default look in `:where(.modal)` (`css/utils/overlays.css`); the
   page does not scroll behind it.
+- **Add:** `Tag`: a small label for a topic, status or technology, as a `span`, `li`, `a` or
+  `button`. As a button it is a filter chip (`type="button"`, the selected look with
+  `aria-pressed` or `aria-current`). Default look in `:where(.tag)` (`css/utils/content.css`).
 
 ## 0.3.1
 
