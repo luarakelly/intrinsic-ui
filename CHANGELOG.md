@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - **Add:** `Modal`: an overlay that shows any children on top of the page. It is the native
   `<dialog>` opened with `showModal()`, so focus moves in, the page behind is inert (no clicks,
