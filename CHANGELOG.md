@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Add:** `useResetOn(deps, fn)`: runs `fn` when one of `deps` changes, never on the first render
+  (e.g. back to page 1 when the search changes). StrictMode-safe.
 - **Add:** `Flex` and `Stack` forward their `ref` to the rendered element (React 18 too), so hooks
   that need the DOM node work on them.
 

@@ -73,3 +73,4 @@ export * from "./patterns/hooks/useSearch";
 export * from "./patterns/hooks/useFilter";
 export * from "./patterns/hooks/useSort";
 export * from "./patterns/hooks/usePagination";
+export * from "./patterns/hooks/useResetOn";
