@@ -1,5 +1,7 @@
 import { useState, useMemo, useCallback } from "react";
 
+import { pageItems } from "./listOps";
+
 /**
  * Handles pagination logic for any array of items.
  *
@@ -16,14 +18,10 @@ export function usePagination<T>({
 }) {
   const [page, setPage] = useState(1);
 
-  const totalPages = Math.max(1, Math.ceil(items.length / perPage));
-
-  // clamp page if items shrink (e.g. after filtering)
-  const safePage = Math.min(page, totalPages);
-
-  const paginated = useMemo(
-    () => items.slice((safePage - 1) * perPage, safePage * perPage),
-    [items, safePage, perPage]
+  // the page is clamped if the items shrink (e.g. after filtering)
+  const { items: paginated, page: safePage, totalPages } = useMemo(
+    () => pageItems(items, page, perPage),
+    [items, page, perPage],
   );
 
   function goTo(n: number) {

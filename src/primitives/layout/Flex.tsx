@@ -32,7 +32,7 @@ export type FlexProps<C extends ElementType = "div"> =
   FlexOwnProps<C> &
   Omit<React.ComponentPropsWithRef<C>, keyof FlexOwnProps<C>>;
 
-export function Flex<C extends ElementType = "div">({
+function FlexInner<C extends ElementType = "div">({
   as,
   direction = "row",
   align,
@@ -55,12 +55,13 @@ export function Flex<C extends ElementType = "div">({
   style,
   children,
   ...rest
-}: FlexProps<C>) {
+}: FlexProps<C>, ref: React.ForwardedRef<Element>) {
   const Component = (as ?? "div") as ElementType;
 
   return (
     <Component
       {...rest}
+      ref={ref}
       className={className}
       style={{
         display: inline ? "inline-flex" : "flex",
@@ -86,3 +87,12 @@ export function Flex<C extends ElementType = "div">({
     </Component>
   );
 }
+
+/**
+ * Forwards its ref to the rendered element, so hooks that need the DOM node
+ * (useElementSize, useScrollSpy, useClickOutside, ...) work on every layout component.
+ */
+export const Flex = React.forwardRef(FlexInner as any) as unknown as (<C extends ElementType = "div">(
+  props: FlexProps<C>,
+) => React.ReactElement | null) & { displayName?: string };
+Flex.displayName = "Flex";

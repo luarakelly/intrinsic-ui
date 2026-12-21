@@ -1,5 +1,44 @@
 # Changelog
 
+## Unreleased
+
+- **Add:** `useInstallPWA()`: whether and how the site can be installed as an app (`status`:
+  `prompt`, `ios`, `manual` or `installed`) and `install()`. `/dom` has `installPromptScript` for an
+  inline `<head>` script (the browser's prompt fires before React loads), plus
+  `captureInstallPrompt`, `promptInstall`, `getInstallStatus`, `isStandalone` and `isIos`.
+- **Add:** `Textarea` and `Select`, bare like `Input`; all three forward their ref.
+- **Add:** `FormField`: a label, one control, a hint and an error, connected for screen readers
+  (`htmlFor`, `aria-describedby`, `aria-invalid`, `required`). Takes any control, or a function that
+  receives the props. Default looks in zero-specificity CSS.
+- **Add:** `useScrollSpy(ids)`: the id of the section being read. `TableOfContents`: links to the
+  page's headings in a labelled `nav`, the current one marked `aria-current="location"`, nested
+  items indented by `depth`, no bullets. `root` follows a scrolling panel instead of the page.
+  `/dom` has `scrollSpy(ids, onChange)` for pages without React.
+- **Add:** a `sticky` prop on `Stack` (and so on everything built on it): `sticky` keeps the element
+  just under a sticky `Header`, `sticky="2rem"` at that distance from the top. `Aside sticky` now
+  sticks under the header instead of behind it; use `sticky="0"` for the old behaviour.
+- **Add:** `Header hideOnScroll`: slides away while scrolling down, back on scroll up or keyboard
+  focus. A sticky `Header` publishes its height as `--sticky-top` (0 while hidden).
+- **Add:** `useElementSize(ref, { cssVar })` and `useHideOnScroll()`, and as plain functions in
+  `/dom`: `observeSize`, `publishHeight`, `hideOnScroll`. `Header` and `Aside` forward refs;
+  `mergeRefs` combines refs.
+- **Add:** `useReturn({ fallback })`: a back link that returns to the previous page when it is one of
+  yours (keeping scroll and filters), else goes to `fallback`. `back()` and `to(href)` for any trigger;
+  takes your router's `navigate`.
+- **Add:** a `@luarakelly/intrinsic-ui/dom` entry: the behaviours as plain functions with no React
+  (for Astro scripts or any page). Starts with `canGoBack()` and `goBack(fallback)`.
+- **Add:** `useHookCollection(items, steps)`: search, filter, sort and paginate one list in a single
+  hook. Steps (`step.search`, `step.filter`, `step.sort`, `step.paginate`) run in order; any change
+  sends the pagination after it back to page 1. Filters can be single-choice (`multiple: false`)
+  and list their `options` for chips; `reset()` clears everything.
+- **Add:** the list operations as plain functions: `searchItems`, `filterItems`, `sortItems`,
+  `pageItems`, `compareValues`, `readPath`. `useSearch`, `useFilter`, `useSort` and
+  `usePagination` now use them; `useFilter` also reads dotted keys.
+- **Add:** `useResetOn(deps, fn)`: runs `fn` when one of `deps` changes, never on the first render
+  (e.g. back to page 1 when the search changes). StrictMode-safe.
+- **Add:** `Flex` and `Stack` forward their `ref` to the rendered element (React 18 too), so hooks
+  that need the DOM node work on them.
+
 ## 0.1.3
 
 - **Fix:** `Empty`, `ErrorState`, `Success` and `Toast` no longer override your classes. They set

@@ -146,6 +146,10 @@ flex rows. Every input attribute passes through.
   <InputRow />
 </Example>
 
+`Textarea` and `Select` work the same way. All three forward their `ref`. Wrap any of them in
+[`FormField`](/intrinsic-ui/semantic-wrappers) for a label, a hint and an error. The reset removes
+the native arrow of a select, so draw your own.
+
 ## Image
 
 An `<img>` that never overflows (`max-width: 100%`, `height: auto`), lazy-loaded and

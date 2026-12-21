@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
+import { createRef } from "react";
 
 import { Empty } from "./primitives/feedback/Empty";
 import { Error as ErrorState } from "./primitives/feedback/Error";
 import { Success } from "./primitives/feedback/Success";
 import { Toast } from "./primitives/feedback/Toast";
 import { Button } from "./primitives/inputs/Button";
+import { Stack } from "./primitives/layout/Stack";
+import { Flex } from "./primitives/layout/Flex";
 import { Collection } from "./semantic-wrappers/Collection";
 import { Section } from "./semantic-wrappers/Section";
 
@@ -108,5 +111,20 @@ describe("feedback components", () => {
   it("still apply the style prop", () => {
     const { container } = render(<Empty style={{ textAlign: "left" }}>x</Empty>);
     expect((container.firstChild as HTMLElement).style.textAlign).toBe("left");
+  });
+});
+
+describe("refs", () => {
+  it("reach the DOM element through Flex and Stack", () => {
+    const flex = createRef<HTMLDivElement>();
+    const stack = createRef<HTMLElement>();
+    render(
+      <>
+        <Flex ref={flex}>a</Flex>
+        <Stack as="section" ref={stack}>b</Stack>
+      </>,
+    );
+    expect(flex.current?.tagName).toBe("DIV");
+    expect(stack.current?.tagName).toBe("SECTION");
   });
 });

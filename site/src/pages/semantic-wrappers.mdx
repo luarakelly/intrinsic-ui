@@ -16,6 +16,10 @@ import StepsRow from "../demos/StepsRow";
 import stepsRowCode from "../demos/StepsRow.tsx?raw";
 import SidebarLayout from "../demos/SidebarLayout";
 import sidebarCode from "../demos/SidebarLayout.tsx?raw";
+import StickyDemo from "../demos/StickyDemo";
+import stickyDemoCode from "../demos/StickyDemo.tsx?raw";
+import FormFieldDemo from "../demos/FormFieldDemo";
+import formFieldDemoCode from "../demos/FormFieldDemo.tsx?raw";
 
 Every wrapper extends `Stack` or `Grid`, so it accepts all of that primitive's props. What it adds
 is a **name** that says what the block is, and the **right element** for accessibility.
@@ -60,8 +64,21 @@ An auto-fit grid for the top of a page: side by side when there is room, stacked
   <NavigationDemo />
 </Example>
 
-`Header` and `Aside` accept **`sticky`**: they stick to the top of the scroll container
-(`position: sticky; top: 0; z-index: var(--z-sticky)`).
+**Sticky.** Every `Stack`-based component takes `sticky`. A sticky `Header` sticks at the top and
+publishes its height as `--sticky-top`; anything else with `sticky` (an `Aside`, a toolbar, a
+`Stack`) sticks just under it, and moves up while the header is away. Give a length to choose the
+distance yourself: `sticky="0"`, `sticky="2rem"`.
+
+```tsx
+<Header sticky hideOnScroll>…</Header>   {/* slides away while scrolling down */}
+<Aside sticky>…</Aside>                   {/* stays just under the header */}
+```
+
+The defaults are zero-specificity CSS (`.is-sticky`, `.hides-on-scroll`), so your classes win.
+
+<Example code={stickyDemoCode}>
+  <StickyDemo />
+</Example>
 
 ## Aside and Article
 
@@ -70,6 +87,29 @@ The sidebar layout from [Concepts](/intrinsic-ui/concepts), with the semantic el
 <Example code={sidebarCode}>
   <SidebarLayout />
 </Example>
+
+## FormField
+
+A label, one control, a hint and an error, connected for screen readers: the label points at the
+control, the hint and error describe it (`aria-describedby`), an error marks it `aria-invalid`,
+and `required` reaches the control.
+
+<Example code={formFieldDemoCode}>
+  <FormFieldDemo client:visible />
+</Example>
+
+```tsx
+<FormField label="Email" hint="We never share it." error={errors.email} required>
+  <Input type="email" name="email" />
+</FormField>
+
+<FormField label="Topic" controlId="topic">
+  {(control) => <MySelect {...control} />}   {/* any control: spread the props */}
+</FormField>
+```
+
+The label, hint and error have the classes `.form-field-label`, `.form-field-hint` and
+`.form-field-error` with zero-specificity defaults (the error uses `--danger`).
 
 ## Steps
 

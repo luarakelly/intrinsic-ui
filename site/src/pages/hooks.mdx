@@ -8,6 +8,10 @@ import ListExplorer from "../demos/ListExplorer";
 import explorerCode from "../demos/ListExplorer.tsx?raw";
 import ToggleDemo from "../demos/ToggleDemo";
 import toggleCode from "../demos/ToggleDemo.tsx?raw";
+import CollectionDemo from "../demos/CollectionDemo";
+import collectionDemoCode from "../demos/CollectionDemo.tsx?raw";
+import NavigationHooksDemo from "../demos/NavigationHooksDemo";
+import navigationHooksDemoCode from "../demos/NavigationHooksDemo.tsx?raw";
 
 The data hooks take an array and return a new one, so they chain: search, then filter, then sort,
 then paginate. Each one only re-computes when its inputs change.
@@ -60,6 +64,51 @@ const {
 
 `page` is always kept within range, even when the list shrinks after filtering.
 
+### useHookCollection
+
+The four list hooks in one, on one list. Steps run in the order you write them, each on the
+result of the one before, and any change sends the pagination after it back to page 1.
+
+<Example code={collectionDemoCode}>
+  <CollectionDemo client:visible />
+</Example>
+
+```tsx
+import { step, useHookCollection } from "@luarakelly/intrinsic-ui";
+
+const list = useHookCollection(posts, {
+  search: step.search({ keys: ["title", "tags"] }),
+  tags:   step.filter({ key: "tags" }),                    // several at once ("and")
+  status: step.filter({ key: "status", multiple: false }), // one at a time
+  order:  step.sort({ key: "date", direction: "desc" }),
+  page:   step.paginate({ perPage: 4 }),
+});
+
+list.search.setQuery("react");
+list.tags.options;          // every tag in the list, for chips
+list.tags.toggle("astro");
+list.results;               // the current page
+list.count;                 // matches before pagination
+list.page.goNext();
+list.isFiltered;            // a query or a filter is active
+list.reset();               // clear everything, back to page 1
+```
+
+Each step gives back what its hook does (`query`/`setQuery`, `active`/`toggle`/`isActive`,
+`sortBy`/`toggleDirection`, `page`/`goNext`/…) plus `results`, the items after that step.
+`results`, `count`, `reset` and `isFiltered` are taken, so name your steps something else.
+The same operations are exported as plain functions: `searchItems`, `filterItems`, `sortItems`,
+`pageItems`.
+
+### useResetOn
+
+```ts
+useResetOn([query, active], () => setPage(1));
+```
+
+Runs the function when one of the values changes, never on the first render (StrictMode-safe).
+`useHookCollection` already does this for its pages.
+
 ### useFetch
 
 ```ts
@@ -70,6 +119,82 @@ const { data, loading, error, refetch, isIdle } = useFetch<Post[]>("/api/posts",
 ```
 
 Pass `null` as the URL to wait (for example until you know an id).
+
+## Navigation and scroll
+
+### useReturn
+
+A back link that returns to the page the visitor came from, keeping its scroll position and
+filters, or goes to a fixed page when they arrived from elsewhere (a shared link, a new tab).
+
+```tsx
+const back = useReturn({ fallback: "/blog/" });
+
+<a href={back.href} onClick={back.onClick}>← Back to the blog</a> // works without JavaScript too
+<button onClick={back.back}>Back</button>                       // back, or the fallback
+<button onClick={() => back.to("/")}>Home</button>              // always to that page
+```
+
+With a router, pass its `navigate`: `useReturn({ fallback: "/blog", navigate })`.
+
+<Example code={navigationHooksDemoCode}>
+  <NavigationHooksDemo client:visible />
+</Example>
+
+### useScrollSpy
+
+```ts
+const active = useScrollSpy(["intro", "setup", "usage"]); // the id being read
+```
+
+The current section is the last heading past the reading line, 30% down the viewport
+(`{ line: 0.3 }`). For headings inside a scrolling panel or dialog, pass `{ root: panelRef }`.
+[`TableOfContents`](/intrinsic-ui/patterns) uses it.
+
+### useHideOnScroll and useElementSize
+
+```ts
+const hidden = useHideOnScroll({ offset: 64 }); // true while scrolling down
+const ref = useRef<HTMLElement>(null);
+const { width, height } = useElementSize(ref, { cssVar: "--toolbar-h" }); // optional CSS variable
+```
+
+`<Header sticky hideOnScroll>` is built from these.
+
+### useInstallPWA
+
+```tsx
+const { status, install } = useInstallPWA();
+// status: "prompt" | "ios" | "manual" | "installed"
+if (status === "prompt") return <Button onClick={install}>Install the app</Button>;
+```
+
+The browser's install prompt usually fires before React has loaded. Keep it with an inline script
+in the `<head>`:
+
+```astro
+---
+import { installPromptScript } from "@luarakelly/intrinsic-ui/dom";
+---
+<script is:inline set:html={installPromptScript} />
+```
+
+## Without React: `/dom`
+
+`@luarakelly/intrinsic-ui/dom` has the same behaviours as plain functions, for Astro `<script>`
+tags or any page without React. The ones that listen return a function that stops them.
+
+```ts
+import { scrollSpy, hideOnScroll, publishHeight, goBack } from "@luarakelly/intrinsic-ui/dom";
+
+const stop = scrollSpy(["intro", "usage"], (id) => highlight(id));
+hideOnScroll((hidden) => header.classList.toggle("is-hidden", hidden));
+publishHeight(header, "--header-h");
+backButton.onclick = () => goBack("/blog/");
+```
+
+Also: `canGoBack`, `observeSize`, `captureInstallPrompt`, `installPromptScript`, `promptInstall`,
+`getInstallStatus`, `isStandalone`, `isIos`.
 
 ## Interaction hooks
 

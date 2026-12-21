@@ -196,10 +196,11 @@ code {
 
 .prose h2 + *, .prose h3 + * { margin-top: var(--space-3); }
 
-.prose ul, .prose ol { padding-left: 1.25rem; }
+.prose :is(ul, ol):not(.example *) { padding-left: 1.25rem; }
 .prose li + li { margin-top: var(--space-1); }
-.prose ul { list-style: disc; }
-.prose ol { list-style: decimal; }
+/* lists in the text, not the ones inside live examples */
+.prose ul:not(.example *) { list-style: disc; }
+.prose ol:not(.example *) { list-style: decimal; }
 
 .prose pre,
 .example-code pre {
@@ -596,3 +597,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1rem; height: 1rem;
   font-size: var(--text-sm);
   min-height: 8rem;
 }
+
+/* TableOfContents demo: the current link */
+.toc-demo-link { color: var(--foreground-muted); text-decoration: none; padding-block: 0.15rem; }
+.toc-demo-link[aria-current] { color: var(--accent); }

@@ -22,6 +22,7 @@ export type Config = {
   // sidebar
   sidebarWidth: number; // rem
   contentMin: number; // %
+  sidebarSticky: boolean; // the sidebar stays in view while the content scrolls
 };
 
 export const DEFAULTS: Config = {
@@ -38,6 +39,7 @@ export const DEFAULTS: Config = {
   minColumnWidth: 12,
   sidebarWidth: 12,
   contentMin: 60,
+  sidebarSticky: false,
 };
 
 export const RECIPES: { name: string; hint: string; config: Partial<Config> }[] = [
@@ -70,6 +72,11 @@ export const RECIPES: { name: string; hint: string; config: Partial<Config> }[] 
     name: "Sidebar + content",
     hint: "Side by side until the content gets too narrow.",
     config: { kind: "sidebar", sidebarWidth: 12, contentMin: 60, gap: 4 },
+  },
+  {
+    name: "Sticky sidebar",
+    hint: "The sidebar stays in view while the content scrolls.",
+    config: { kind: "sidebar", sidebarWidth: 12, contentMin: 60, gap: 4, sidebarSticky: true },
   },
 ];
 
@@ -141,8 +148,13 @@ ${items}
 
 export function Layout() {
   return (
-    <Stack${props([["direction", "row"], ["gap", gap === "3" ? undefined : gap]])}>
-      <Aside basis="${config.sidebarWidth}rem" grow={1}>
+    <Stack${props([
+      ["direction", "row"],
+      ["gap", gap === "3" ? undefined : gap],
+      // a sticky child needs room to move: don't stretch it to the row's height
+      ["align", config.sidebarSticky ? "flex-start" : undefined],
+    ])}>
+      <Aside${config.sidebarSticky ? " sticky" : ""} basis="${config.sidebarWidth}rem" grow={1}>
         Sidebar
       </Aside>
       <Stack as="main" basis="0" grow={999} minWidth="${config.contentMin}%">

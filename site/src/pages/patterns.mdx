@@ -8,6 +8,8 @@ import DropdownDemo from "../demos/DropdownDemo";
 import dropdownCode from "../demos/DropdownDemo.tsx?raw";
 import PaginationDemo from "../demos/PaginationDemo";
 import paginationCode from "../demos/PaginationDemo.tsx?raw";
+import TocDemo from "../demos/TocDemo";
+import tocDemoCode from "../demos/TocDemo.tsx?raw";
 
 Patterns combine primitives and wrappers, and may hold state. Like everything else, they bring no
 visual style: you style the trigger, the menu and the buttons.
@@ -59,6 +61,38 @@ does the slicing.
 | `hasPrevious`, `hasNext` | `boolean` | `true` |
 | `previousLabel`, `nextLabel` | `ReactNode` | `"Previous"`, `"Next"` |
 | `currentLabel` | `ReactNode` | the page number |
+
+## TableOfContents
+
+Links to the page's headings, in a `nav` labelled "On this page". The section being read is
+marked `aria-current="location"` as you scroll ([`useScrollSpy`](/intrinsic-ui/hooks)); nested
+items are indented by `depth`. Scroll inside this example:
+
+<Example code={tocDemoCode}>
+  <TocDemo client:visible />
+</Example>
+
+```tsx
+<Aside sticky>
+  <TableOfContents
+    items={[
+      { id: "intro", label: "Introduction" },
+      { id: "api", label: "API" },
+      { id: "props", label: "Props", depth: 2 },
+    ]}
+    linkClassName="toc-entry"   /* style the current one with .toc-entry[aria-current] */
+  />
+</Aside>
+```
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `{ id, label, depth? }[]` | required |
+| `label` | `string` | `"On this page"` |
+| `activeId` | `string \| null` | follows the scroll |
+| `line` | `number` (0–1) | `0.3` |
+| `root` | ref to a scrolling panel | the page |
+| `linkClassName` | `string` | |
 
 ## StepItem
 

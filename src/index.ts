@@ -12,6 +12,7 @@
 export * from "./types/cssTokens";
 export { space, minWidth } from "./utils/cssTokensResolver";
 export * from "./utils/portal";
+export { mergeRefs } from "./utils/mergeRefs";
 
 /* ─── Primitives: layout ─────────────────────────────── */
 export * from "./primitives/layout/Flex";
@@ -24,6 +25,8 @@ export * from "./primitives/typography/Text";
 export * from "./primitives/media/Image";
 export * from "./primitives/inputs/Button";
 export * from "./primitives/inputs/Input";
+export * from "./primitives/inputs/Textarea";
+export * from "./primitives/inputs/Select";
 
 /* ─── Primitives: feedback ───────────────────────────── */
 export * from "./primitives/feedback/Empty";
@@ -56,12 +59,14 @@ export * from "./semantic-wrappers/Collection";
 export * from "./semantic-wrappers/List";
 export * from "./semantic-wrappers/Navigation";
 export * from "./semantic-wrappers/Steps";
+export * from "./semantic-wrappers/FormField";
 
 /* ─── Patterns ───────────────────────────────────────── */
 export * from "./patterns/static/StepItem";
 export * from "./patterns/interactive/FloatingCore";
 export * from "./patterns/interactive/Dropdown";
 export * from "./patterns/interactive/Pagination";
+export * from "./patterns/interactive/TableOfContents";
 
 /* ─── Hooks ──────────────────────────────────────────── */
 export * from "./patterns/hooks/useToggle";
@@ -73,3 +78,18 @@ export * from "./patterns/hooks/useSearch";
 export * from "./patterns/hooks/useFilter";
 export * from "./patterns/hooks/useSort";
 export * from "./patterns/hooks/usePagination";
+export * from "./patterns/hooks/useResetOn";
+export * from "./patterns/hooks/useReturn";
+export * from "./patterns/hooks/useElementSize";
+export * from "./patterns/hooks/useHideOnScroll";
+export * from "./patterns/hooks/useScrollSpy";
+export * from "./patterns/hooks/useInstallPWA";
+export * from "./patterns/hooks/useHookCollection";
+export {
+  readPath,
+  searchItems,
+  filterItems,
+  sortItems,
+  compareValues,
+  pageItems,
+} from "./patterns/hooks/listOps";
