@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 - **Fix:** the `hidden` attribute hides `Stack`, `Flex`, `Grid` and everything built on them.
   Their inline `display` used to win over the browser's `[hidden]` rule.
