@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Add:** `useInstallPWA()`: whether and how the site can be installed as an app (`status`:
+  `prompt`, `ios`, `manual` or `installed`) and `install()`. `/dom` has `installPromptScript` for an
+  inline `<head>` script (the browser's prompt fires before React loads), plus
+  `captureInstallPrompt`, `promptInstall`, `getInstallStatus`, `isStandalone` and `isIos`.
 - **Add:** `Textarea` and `Select`, bare like `Input`; all three forward their ref.
 - **Add:** `FormField`: a label, one control, a hint and an error, connected for screen readers
   (`htmlFor`, `aria-describedby`, `aria-invalid`, `required`). Takes any control, or a function that

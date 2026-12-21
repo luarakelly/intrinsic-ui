@@ -83,6 +83,7 @@ export * from "./patterns/hooks/useReturn";
 export * from "./patterns/hooks/useElementSize";
 export * from "./patterns/hooks/useHideOnScroll";
 export * from "./patterns/hooks/useScrollSpy";
+export * from "./patterns/hooks/useInstallPWA";
 export * from "./patterns/hooks/useHookCollection";
 export {
   readPath,

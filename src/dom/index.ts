@@ -9,3 +9,4 @@ export * from "./navigation";
 export * from "./size";
 export * from "./scroll";
 export * from "./scrollSpy";
+export * from "./install";
