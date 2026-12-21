@@ -15,8 +15,10 @@ import tableCode from "../demos/TableDemo.tsx?raw";
 import TocDemo from "../demos/TocDemo";
 import tocDemoCode from "../demos/TocDemo.tsx?raw";
 
-Patterns combine primitives and wrappers, and may hold state. Like everything else, they bring no
-visual style: you style the trigger, the menu and the buttons.
+Patterns combine primitives and wrappers, and may hold state. `Dropdown`, `Pagination` and
+`TableOfContents` bring no visual style: you style the trigger, the menu and the buttons. `Modal` and
+`Table` come with a plain default look (a box on a dark backdrop; padded rows with a line between
+them), so they work as they are. That look has zero specificity, so any class of yours replaces it.
 
 ## Dropdown
 
