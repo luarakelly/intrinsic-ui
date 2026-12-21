@@ -1,0 +1,16 @@
+/* forms.css
+   Defaults for FormField. Zero specificity (:where), so any class of yours wins. */
+
+:where(.form-field-label) {
+  font-weight: var(--weight-medium);
+}
+
+:where(.form-field-hint) {
+  font-size: var(--text-sm);
+  color: var(--foreground-muted);
+}
+
+:where(.form-field-error) {
+  font-size: var(--text-sm);
+  color: var(--danger);
+}

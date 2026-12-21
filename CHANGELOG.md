@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Add:** `Textarea` and `Select`, bare like `Input`; all three forward their ref.
+- **Add:** `FormField`: a label, one control, a hint and an error, connected for screen readers
+  (`htmlFor`, `aria-describedby`, `aria-invalid`, `required`). Takes any control, or a function that
+  receives the props. Default looks in zero-specificity CSS.
 - **Add:** `useScrollSpy(ids)`: the id of the section being read. `TableOfContents`: links to the
   page's headings in a labelled `nav`, the current one marked `aria-current="location"`, nested
   items indented by `depth`. `/dom` has `scrollSpy(ids, onChange)` for pages without React.

@@ -25,6 +25,8 @@ export * from "./primitives/typography/Text";
 export * from "./primitives/media/Image";
 export * from "./primitives/inputs/Button";
 export * from "./primitives/inputs/Input";
+export * from "./primitives/inputs/Textarea";
+export * from "./primitives/inputs/Select";
 
 /* ─── Primitives: feedback ───────────────────────────── */
 export * from "./primitives/feedback/Empty";
@@ -57,6 +59,7 @@ export * from "./semantic-wrappers/Collection";
 export * from "./semantic-wrappers/List";
 export * from "./semantic-wrappers/Navigation";
 export * from "./semantic-wrappers/Steps";
+export * from "./semantic-wrappers/FormField";
 
 /* ─── Patterns ───────────────────────────────────────── */
 export * from "./patterns/static/StepItem";
