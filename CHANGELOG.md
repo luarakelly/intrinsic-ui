@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
 
 - **Fix:** the wrappers' own defaults no longer override your classes either: `List` (a column,
   gap 4), `Navigation` (a wrapping, centred row, gap 4), `Collection` (columns of at least 18rem,
