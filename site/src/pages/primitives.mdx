@@ -174,3 +174,7 @@ for colour.
 | `Empty` | muted, centred text | `div` attributes |
 
 `ErrorState` is named that way so it never hides JavaScript's global `Error`.
+
+`Success`, `ErrorState`, `Toast` and `Empty` inherit the font around them. Their default colours,
+padding and alignment come from CSS with zero specificity (the `.success-state`, `.error-state`,
+`.toast` and `.empty-state` classes), so any class you add wins: `<Empty className="font-mono text-left">`.

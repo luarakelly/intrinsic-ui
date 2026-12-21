@@ -12,3 +12,6 @@
 
 /* Browser Reset */
 @import "./foundation/reset.css";
+
+/* Component defaults: after the reset, which has the same (zero) specificity */
+@import "./utils/feedback.css";

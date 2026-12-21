@@ -1,0 +1,33 @@
+/* feedback.css
+   Default looks for Empty, ErrorState, Success and Toast. Every selector is wrapped in :where(),
+   so it has zero specificity: any class of yours wins (font, colour, alignment, padding, ...).
+   No font is set: the components inherit the font around them. */
+
+:where(.empty-state) {
+  text-align: center;
+  color: var(--foreground-muted);
+}
+
+:where(.error-state) {
+  padding: var(--space-4);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+}
+
+:where(.success-state) {
+  padding: var(--space-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+
+:where(.toast) {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-solid);
+  color: var(--foreground);
+  box-shadow: var(--shadow-card);
+}
