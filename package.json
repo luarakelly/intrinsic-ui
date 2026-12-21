@@ -1,6 +1,6 @@
 {
   "name": "@luarakelly/intrinsic-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Headless React layout primitives that are responsive by construction: no breakpoint props, no isMobile, just intrinsic layout.",
   "keywords": [
     "react",

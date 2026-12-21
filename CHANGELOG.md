@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - **Fix:** `Flex`, `Stack`, `Grid` and `Text` (and so every wrapper built on them: `Header`,
   `Aside`, `Card`, `Section`, `Collection`...) no longer override your classes. Their defaults
