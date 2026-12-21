@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Add:** margin utilities on the spacing scale: `.m-*`, `.mx-*`, `.my-*`, `.mt-*`, `.mr-*`,
+  `.mb-*`, `.ml-*` (`0`–`9`). Before, only `.mx-auto` / `.my-auto` existed, so classes like `mt-4`
+  silently did nothing.
 - **Fix:** the border classes work on their own. `.border-t`, `.border-b`, `.border-2`, … only set a
   width and drew nothing, because no border style was set; the reset now gives every element a
   solid style and `--border-color`, at zero width. `.border` no longer overrides `.border-dashed` /
