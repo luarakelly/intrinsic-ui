@@ -21,17 +21,11 @@ export function Image({
       {...props}
       loading={loading}
       decoding={decoding}
-      className={className}
+      // block, never wider than its container, keeping its ratio: from :where(.image) in the
+      // styles, so your classes win; objectFit is set inline only when you pass it
+      className={["image", className].filter(Boolean).join(" ")}
       style={{
-        display: "block",
-
-        maxWidth: "100%",
-
-        height: "auto",
-
         objectFit,
-
-        boxSizing: "border-box",
 
         ...style,
       }}

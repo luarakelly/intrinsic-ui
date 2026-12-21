@@ -2,22 +2,7 @@ import { Stack, type StackProps } from "../primitives/layout/Stack";
 
 export type ListProps = StackProps;
 
-export function List({
-  direction,
-  gap,
-  className,
-  ...props
-}: ListProps) {
-  return (
-    <Stack
-      as="ul"
-      direction={direction ?? "column"}
-      gap={gap ?? "4"}
-      className={
-        [className]
-        .filter(Boolean)
-        .join(" ")}
-      {...props}
-    />
-  );
+/** A list (<ul>) laid out as a Stack: a column with gap 4 by default, from :where(.list). */
+export function List({ className, ...props }: ListProps) {
+  return <Stack as="ul" className={["list", className].filter(Boolean).join(" ")} {...props} />;
 }
