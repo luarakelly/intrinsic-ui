@@ -12,7 +12,8 @@
   receives the props. Default looks in zero-specificity CSS.
 - **Add:** `useScrollSpy(ids)`: the id of the section being read. `TableOfContents`: links to the
   page's headings in a labelled `nav`, the current one marked `aria-current="location"`, nested
-  items indented by `depth`. `/dom` has `scrollSpy(ids, onChange)` for pages without React.
+  items indented by `depth`, no bullets. `root` follows a scrolling panel instead of the page.
+  `/dom` has `scrollSpy(ids, onChange)` for pages without React.
 - **Add:** a `sticky` prop on `Stack` (and so on everything built on it): `sticky` keeps the element
   just under a sticky `Header`, `sticky="2rem"` at that distance from the top. `Aside sticky` now
   sticks under the header instead of behind it; use `sticky="0"` for the old behaviour.

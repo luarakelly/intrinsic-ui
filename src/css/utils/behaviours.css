@@ -25,6 +25,10 @@
 }
 
 /* <TableOfContents>: indent nested items; the current one is marked [aria-current] */
+:where(.toc ul) {
+  list-style: none;
+  padding-inline-start: 0;
+}
 :where(.toc-link) {
   display: block;
   padding-inline-start: calc((var(--toc-depth, 1) - 1) * var(--space-3));

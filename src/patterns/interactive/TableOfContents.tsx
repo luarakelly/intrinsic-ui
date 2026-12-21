@@ -18,8 +18,10 @@ export type TableOfContentsProps = Omit<NavigationProps, "children"> & {
   label?: string;
   /** Controls the highlighted item yourself; by default it follows the scroll (useScrollSpy). */
   activeId?: string | null;
-  /** Where the reading line is, as a fraction of the viewport height (default 0.3). */
+  /** Where the reading line is, as a fraction of the visible height (default 0.3). */
   line?: number;
+  /** The scrolling panel holding the headings, when it isn't the page. */
+  root?: React.RefObject<HTMLElement | null>;
   /** Class for each link, to style them and the current one (`[aria-current]`). */
   linkClassName?: string;
 };
@@ -36,11 +38,12 @@ export function TableOfContents({
   label = "On this page",
   activeId,
   line,
+  root,
   linkClassName,
   className,
   ...props
 }: TableOfContentsProps) {
-  const followed = useScrollSpy(activeId === undefined ? items.map((item) => item.id) : [], { line });
+  const followed = useScrollSpy(activeId === undefined ? items.map((item) => item.id) : [], { line, root });
   const current = activeId === undefined ? followed : activeId;
 
   return (
