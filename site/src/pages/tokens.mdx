@@ -108,12 +108,12 @@ The library ships no colours. A few primitives read these variables, so define t
 
 | Variable | Read by |
 | --- | --- |
-| `--accent` | `Success`, `ProgressBar`, focus ring in the reset |
+| `--accent` | `Success`, `ProgressBar`, the selected `Tag`, focus ring in the reset |
 | `--danger` | `ErrorState` |
-| `--foreground`, `--foreground-muted` | `Loader`, `Toast`, `Empty` |
+| `--foreground`, `--foreground-muted` | `Loader`, `Toast`, `Empty`, `Modal` |
 | `--border` | `Loader` |
-| `--border-color` | the `.border*` classes; defaults to a faint tint of the text colour, so set it to your border colour: `--border-color: var(--border);` |
-| `--surface-solid`, `--surface-hover` | `Toast`, `ProgressBar` track |
+| `--border-color` | the `.border*` classes, `Tag` and `Table`; defaults to a faint tint of the text colour, so set it to your border colour: `--border-color: var(--border);` |
+| `--surface-solid`, `--surface-hover` | `Toast`, `Modal`, `ProgressBar` track |
 | `--shadow-card` | `Toast` |
 
 ```css

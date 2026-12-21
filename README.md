@@ -114,6 +114,7 @@ Most accept an `as` prop for polymorphism.
 | `Grid` | Two-dimensional layout; `minColumnWidth` gives auto-fit columns |
 | `Container` | Width-constrained content area |
 | `Text` | Semantic typography (`span`, `p`, `h1`–`h6`, …) with `truncate` |
+| `Tag` | A small label; a filter chip as a button with `aria-pressed` |
 | `Button` | Action, or link with `as="a"`; defaults to `type="button"` |
 | `Input` | Form input |
 | `Image` | Image |
@@ -142,7 +143,9 @@ props work the same across all of them.
 The only layer that may own state.
 
 - **Static:** `StepItem`, a single step in a timeline or roadmap
-- **Interactive:** `Dropdown` (handles click-outside and Escape), `FloatingCore`, `Pagination`
+- **Interactive:** `Dropdown` (handles click-outside and Escape), `FloatingCore`, `Pagination`,
+  `TableOfContents`, `Modal` (an overlay for any content, on the native `<dialog>`), `Table`
+  (a data table with sortable columns that scrolls sideways when too wide)
 - **Hooks:**
   - `useSearch`: fuzzy search over a keyed dataset
   - `useFilter`: multi-key tag filtering in `and` / `or` mode

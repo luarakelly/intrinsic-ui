@@ -8,11 +8,17 @@ import DropdownDemo from "../demos/DropdownDemo";
 import dropdownCode from "../demos/DropdownDemo.tsx?raw";
 import PaginationDemo from "../demos/PaginationDemo";
 import paginationCode from "../demos/PaginationDemo.tsx?raw";
+import ModalDemo from "../demos/ModalDemo";
+import modalCode from "../demos/ModalDemo.tsx?raw";
+import TableDemo from "../demos/TableDemo";
+import tableCode from "../demos/TableDemo.tsx?raw";
 import TocDemo from "../demos/TocDemo";
 import tocDemoCode from "../demos/TocDemo.tsx?raw";
 
-Patterns combine primitives and wrappers, and may hold state. Like everything else, they bring no
-visual style: you style the trigger, the menu and the buttons.
+Patterns combine primitives and wrappers, and may hold state. `Dropdown`, `Pagination` and
+`TableOfContents` bring no visual style: you style the trigger, the menu and the buttons. `Modal` and
+`Table` come with a plain default look (a box on a dark backdrop; padded rows with a line between
+them), so they work as they are. That look has zero specificity, so any class of yours replaces it.
 
 ## Dropdown
 
@@ -44,6 +50,83 @@ under the trigger, aligned left or right.
 | `contentRole` | ARIA role, e.g. `"menu"`, `"tooltip"` | |
 
 Plus `trigger`, `content`, `open`, `defaultOpen` and `onOpenChange`, as on `Dropdown`.
+
+## Modal
+
+An overlay that shows whatever you pass as children (a form, an image, a card) on top of the page.
+It is the browser's own `<dialog>`, opened with `showModal()`, so the browser handles the hard parts:
+- the modal sits above everything, so it needs no `z-index` and no portal
+- focus moves inside it
+- the page behind it can't be clicked or reached with Tab
+- focus goes back to the button that opened it
+
+Escape and a click on the backdrop call `onClose`. You hold the `open` state, for example with
+[`useToggle`](/intrinsic-ui/hooks).
+
+<Example code={modalCode}>
+  <ModalDemo client:visible />
+</Example>
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `open` | `boolean` | required | |
+| `onClose` | `() => void` | required | called on Escape, a backdrop click, or a `<form method="dialog">` |
+| `closeOnBackdrop` | `boolean` | `true` | |
+| `closeOnEscape` | `boolean` | `true` | |
+| `children` | `ReactNode` | | anything |
+| `aria-label`, `aria-labelledby` | `string` | | name it for screen readers |
+| `className`, `style` | | | |
+
+Its default look comes from `:where(.modal)`, which is a centred box up to 40rem wide, with a
+backdrop. While it is open, the page behind it doesn't scroll. The padding is on the inner
+`.modal-content`, so a click on the padding doesn't count as a backdrop click. Any class of
+yours wins.
+
+## Table
+
+A data table. `columns` say what to show, and `rows` are your data. A cell shows its field's
+value; pass `render` for anything else, such as a link, a `Tag` or a button. The headings of
+`sortable` columns are buttons. Click once to sort, and again to reverse the order. Screen readers
+hear the order through `aria-sort`. Sorting uses the same comparison as [`useSort`](/intrinsic-ui/hooks):
+numbers, dates and text all sort correctly.
+
+When the table is wider than the page, it scrolls sideways inside its wrapper instead of stretching
+the page. With a caption, that wrapper is a labelled region you can also scroll with the keyboard.
+
+<Example code={tableCode}>
+  <TableDemo client:visible />
+</Example>
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `columns` | `TableColumn[]` | required | see below |
+| `rows` | `T[]` | required | |
+| `rowKey` | field name or `(row, i) => key` | required | |
+| `caption` | `ReactNode` | | shown above, names the table |
+| `empty` | `ReactNode` | | shown when there are no rows |
+| `defaultSort` | `{ key, direction }` | | uncontrolled |
+| `sort`, `onSortChange` | `{ key, direction }`, `(sort) => void` | | controlled |
+| `sortRows` | `boolean` | `true` | `false` when `rows` come already sorted, e.g. from a server |
+| `scrollLabel` | `string` | a string `caption` | name of the scroll region |
+| `className`, `wrapperClassName`, `style` | | | |
+
+Each column takes:
+- `key`: the field it shows and sorts by (a dotted key such as `author.name` works)
+- `header`
+- `render(row, i)`
+- `sortable`
+- `rowHeader`: the cell names its row, as a `<th scope="row">`
+- `align`: `"start" | "center" | "end"`
+- `width`
+- `className`
+
+Its default look comes from `:where(.table)`:
+- full width
+- collapsed borders
+- padded cells with a `--border-color` line between rows
+- numbers that line up
+
+Any class of yours wins. Only `align` and `width` are set inline, when you pass them.
 
 ## Pagination
 

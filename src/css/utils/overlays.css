@@ -1,0 +1,36 @@
+/* overlays.css
+   Default look for Modal. Zero specificity (:where), so any class of yours wins. No font is set:
+   the content inherits the page's font. The dialog itself has no padding, so a click on the
+   backdrop is the only click that lands on it; the padding is on .modal-content.
+   The reset's `dialog` rule (one element) would beat :where(.modal): dialog:where(.modal) matches
+   it with the same specificity, later in the cascade. A class of yours still wins. */
+
+dialog:where(.modal) {
+  box-sizing: border-box;
+  width: min(40rem, 100% - 2 * var(--space-4));
+  max-width: none;
+  max-height: calc(100% - 2 * var(--space-4));
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--surface-solid, Canvas);
+  color: var(--foreground, CanvasText);
+  box-shadow: var(--shadow-xl);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+dialog:where(.modal)::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+:where(.modal-content) {
+  box-sizing: border-box;
+  padding: var(--space-6);
+}
+
+/* The page behind an open modal does not scroll. */
+:where(html:has(.modal[open])) {
+  overflow: hidden;
+}

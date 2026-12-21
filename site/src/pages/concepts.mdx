@@ -69,9 +69,9 @@ css tokens → primitives → semantic wrappers → patterns
 | Layer | What it is | Examples |
 | --- | --- | --- |
 | **Tokens** | CSS custom properties and a few utility classes | `--space-4`, `--container-lg`, `.text-xl` |
-| **Primitives** | Unopinionated building blocks with an `as` prop | `Stack`, `Grid`, `Text`, `Button` |
+| **Primitives** | Unopinionated building blocks with an `as` prop | `Stack`, `Grid`, `Text`, `Tag`, `Button` |
 | **Semantic wrappers** | Meaningful names over `Stack` / `Grid`, with the right HTML element | `Section`, `Card`, `Collection`, `Steps` |
-| **Patterns** | The only layer that may hold state | `Dropdown`, `Pagination`, `useSearch` |
+| **Patterns** | The only layer that may hold state | `Dropdown`, `Modal`, `Table`, `useSearch` |
 
 Each layer only imports from the layers below it. That keeps every layer replaceable, and lets the
 library grow by adding components rather than changing them.

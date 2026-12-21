@@ -1,9 +1,12 @@
 import * as React from "react";
-import { Aside, Button, Grid, Stack, Text } from "@luarakelly/intrinsic-ui";
+import {
+  Aside, Button, FormField, Grid, List, Modal, Select, Stack, Table, Tag, Text, useToggle,
+  type TableColumn,
+} from "@luarakelly/intrinsic-ui";
 
 import {
-  DEFAULTS, RECIPES, fromHash, generateCode, itemLabels, toHash,
-  type Align, type Config, type Direction, type Justify, type Kind,
+  DEFAULTS, RECIPES, RELEASES, TAG_LABELS, fromHash, generateCode, itemLabels, toHash,
+  type Align, type Config, type Direction, type Justify, type Kind, type ModalContent,
 } from "./config";
 
 /* ─── Small controls ─────────────────────────────────── */
@@ -77,9 +80,114 @@ function Check({ label, checked, onChange }: { label: string; checked: boolean; 
 
 /* ─── Preview ────────────────────────────────────────── */
 
+type Release = (typeof RELEASES)[number];
+
+function ReleasesTable({ config, caption }: { config: Config; caption: boolean }) {
+  const sortable = config.tableSortable;
+  const columns: TableColumn<Release>[] = [
+    { key: "version", header: "Version", rowHeader: true, sortable },
+    {
+      key: "date",
+      header: "Date",
+      sortable,
+      render: (r) => <time dateTime={r.date} style={{ whiteSpace: "nowrap" }}>{r.date}</time>,
+    },
+    { key: "commits", header: "Commits", align: "end", sortable },
+    { key: "changes", header: "Changes" },
+  ];
+  return (
+    <Table
+      caption={caption ? "Releases" : undefined}
+      rows={RELEASES.slice(0, config.tableRows)}
+      rowKey="version"
+      columns={columns}
+      empty="No releases"
+    />
+  );
+}
+
+function TagsPreview({ config }: { config: Config }) {
+  const tags = TAG_LABELS.slice(0, config.count);
+  const gap = String(config.gap) as "0";
+  const [active, setActive] = React.useState<string[]>([]);
+  const toggle = (tag: string) =>
+    setActive((a) => (a.includes(tag) ? a.filter((t) => t !== tag) : [...a, tag]));
+
+  if (!config.chips) {
+    return (
+      <List direction="row" gap={gap}>
+        {tags.map((tag) => <Tag as="li" key={tag}>{tag}</Tag>)}
+      </List>
+    );
+  }
+  return (
+    <Stack direction="row" gap={gap} role="group" aria-label="Filter">
+      {tags.map((tag) => (
+        <Tag as="button" key={tag} aria-pressed={active.includes(tag)} onClick={() => toggle(tag)}>
+          {tag}
+        </Tag>
+      ))}
+    </Stack>
+  );
+}
+
+function ModalPreview({ config }: { config: Config }) {
+  const [open, { on, off }] = useToggle(false);
+  const titleId = React.useId();
+
+  const body = {
+    message: (
+      <Stack gap="3">
+        <Text as="h2" id={titleId} className="text-xl">Load the styles once</Text>
+        <Text>Import the stylesheet at your app's entry point or root layout.</Text>
+        <Button className="btn btn-primary" onClick={off}>Got it</Button>
+      </Stack>
+    ),
+    form: (
+      <Stack as="form" method="dialog" gap="3">
+        <Text as="h2" id={titleId} className="text-xl">Install</Text>
+        <FormField label="Package manager">
+          <Select className="field" name="pm">
+            <option>pnpm</option>
+            <option>npm</option>
+          </Select>
+        </FormField>
+        <Button type="submit" className="btn btn-primary">Done</Button>
+      </Stack>
+    ),
+    table: (
+      <Stack gap="3">
+        <Text as="h2" id={titleId} className="text-xl">Releases</Text>
+        <ReleasesTable config={config} caption={false} />
+        <Button className="btn" onClick={off}>Close</Button>
+      </Stack>
+    ),
+  }[config.modalContent];
+
+  return (
+    <Stack gap="2" align="flex-start">
+      <Button className="btn btn-primary" onClick={on}>Open the modal</Button>
+      <Text className="muted">It opens over the whole page, not just this frame.</Text>
+      <Modal
+        open={open}
+        onClose={off}
+        closeOnBackdrop={config.modalBackdrop}
+        style={config.modalWidth === 40 ? undefined : { maxWidth: `${config.modalWidth}rem` }}
+        aria-labelledby={titleId}
+      >
+        {body}
+      </Modal>
+    </Stack>
+  );
+}
+
 function Preview({ config }: { config: Config }) {
   const labels = itemLabels(config);
   const gap = String(config.gap) as "0";
+
+  if (config.kind === "tags") return <TagsPreview config={config} />;
+  if (config.kind === "table") return <ReleasesTable config={config} caption={config.tableCaption} />;
+  if (config.kind === "modal") return <ModalPreview config={config} />;
 
   if (config.kind === "grid") {
     return (
@@ -248,15 +356,51 @@ export default function Playground() {
             { value: "stack", label: "Stack" },
             { value: "grid", label: "Grid" },
             { value: "sidebar", label: "Sidebar" },
+            { value: "tags", label: "Tags" },
+            { value: "table", label: "Table" },
+            { value: "modal", label: "Modal" },
           ]}
         />
 
-        <Range label="gap" value={config.gap} min={0} max={9} format={(v) => `"${v}"`} onChange={set("gap")} />
+        {(config.kind === "stack" || config.kind === "grid" || config.kind === "sidebar" || config.kind === "tags") && (
+          <Range label="gap" value={config.gap} min={0} max={9} format={(v) => `"${v}"`} onChange={set("gap")} />
+        )}
 
-        {config.kind !== "sidebar" && (
+        {(config.kind === "stack" || config.kind === "grid" || config.kind === "tags") && (
+          <Range label="Items" value={config.count} min={1} max={12} format={String} onChange={set("count")} />
+        )}
+        {(config.kind === "stack" || config.kind === "grid") && (
+          <Check label="Varied content lengths" checked={config.varied} onChange={set("varied")} />
+        )}
+
+        {config.kind === "tags" && (
+          <Check label="Filter chips (buttons)" checked={config.chips} onChange={set("chips")} />
+        )}
+
+        {(config.kind === "table" || (config.kind === "modal" && config.modalContent === "table")) && (
           <>
-            <Range label="Items" value={config.count} min={1} max={12} format={String} onChange={set("count")} />
-            <Check label="Varied content lengths" checked={config.varied} onChange={set("varied")} />
+            <Range label="Rows" value={config.tableRows} min={0} max={RELEASES.length} format={String} onChange={set("tableRows")} />
+            <Check label="Sortable columns" checked={config.tableSortable} onChange={set("tableSortable")} />
+          </>
+        )}
+        {config.kind === "table" && (
+          <Check label="Caption" checked={config.tableCaption} onChange={set("tableCaption")} />
+        )}
+
+        {config.kind === "modal" && (
+          <>
+            <Segmented<ModalContent>
+              label="Content"
+              value={config.modalContent}
+              onChange={set("modalContent")}
+              options={[
+                { value: "message", label: "Message" },
+                { value: "form", label: "Form" },
+                { value: "table", label: "Table" },
+              ]}
+            />
+            <Range label="Max width" value={config.modalWidth} min={16} max={40} format={(v) => `${v}rem`} onChange={set("modalWidth")} />
+            <Check label="Backdrop click closes it" checked={config.modalBackdrop} onChange={set("modalBackdrop")} />
           </>
         )}
 

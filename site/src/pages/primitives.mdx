@@ -16,6 +16,8 @@ import ContainerDemo from "../demos/ContainerDemo";
 import containerCode from "../demos/ContainerDemo.tsx?raw";
 import TextDemo from "../demos/TextDemo";
 import textCode from "../demos/TextDemo.tsx?raw";
+import TagDemo from "../demos/TagDemo";
+import tagCode from "../demos/TagDemo.tsx?raw";
 import ButtonDemo from "../demos/ButtonDemo";
 import buttonCode from "../demos/ButtonDemo.tsx?raw";
 import InputRow from "../demos/InputRow";
@@ -122,6 +124,26 @@ Semantic typography. Choose the element with `as`; size it with your own classes
 | --- | --- | --- |
 | `as` | `span`, `p`, `label`, `small`, `strong`, `em`, `blockquote`, `h1`–`h6` | `"span"` |
 | `truncate` | `boolean`: one line with an ellipsis | `false` |
+
+## Tag
+
+A small label for a topic, a status or a technology. As `li` it goes in a `List`; as `a` it is a
+link; as `button` it is a filter chip (it defaults to `type="button"`). Pass `aria-pressed`, or
+`aria-current`, and the selected look applies.
+
+The default look is a small rounded pill with a border, at `--text-sm`. It comes from
+`:where(.tag)`, so your classes always win. No font family is set, so the tag uses the font around
+it. It reads `--border-color`, plus `--accent` for the selected look.
+
+<Example code={tagCode}>
+  <TagDemo client:visible />
+</Example>
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `as` | `"span" \| "li" \| "a" \| "button"` | `"span"` |
+
+All attributes of the element pass through (`href`, `onClick`, `aria-pressed`, ...).
 
 ## Button
 

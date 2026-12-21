@@ -22,6 +22,7 @@ export * from "./primitives/layout/Container";
 
 /* ─── Primitives: content & inputs ───────────────────── */
 export * from "./primitives/typography/Text";
+export * from "./primitives/typography/Tag";
 export * from "./primitives/media/Image";
 export * from "./primitives/inputs/Button";
 export * from "./primitives/inputs/Input";
@@ -60,6 +61,8 @@ export * from "./patterns/interactive/FloatingCore";
 export * from "./patterns/interactive/Dropdown";
 export * from "./patterns/interactive/Pagination";
 export * from "./patterns/interactive/TableOfContents";
+export * from "./patterns/interactive/Modal";
+export * from "./patterns/interactive/Table";
 
 /* ─── Hooks ──────────────────────────────────────────── */
 export * from "./patterns/hooks/useToggle";

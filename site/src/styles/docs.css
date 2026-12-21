@@ -180,7 +180,7 @@ code {
   color: var(--foreground-muted);
 }
 
-.prose h2 {
+.prose h2:not(.example *) {
   margin-top: var(--space-7);
   padding-top: var(--space-4);
   border-top: 1px solid var(--border);
@@ -189,7 +189,7 @@ code {
   letter-spacing: -0.01em;
 }
 
-.prose h3 {
+.prose h3:not(.example *) {
   margin-top: var(--space-6);
   font-size: var(--text-lg);
 }
@@ -197,7 +197,7 @@ code {
 .prose h2 + *, .prose h3 + * { margin-top: var(--space-3); }
 
 .prose :is(ul, ol):not(.example *) { padding-left: 1.25rem; }
-.prose li + li { margin-top: var(--space-1); }
+.prose li + li:not(.example *) { margin-top: var(--space-1); }
 /* lists in the text, not the ones inside live examples */
 .prose ul:not(.example *) { list-style: disc; }
 .prose ol:not(.example *) { list-style: decimal; }
@@ -220,7 +220,8 @@ code {
   background: var(--accent-soft);
 }
 
-.prose table {
+/* tables in the text, not the ones inside live examples */
+.prose table:not(.example *) {
   display: block;
   width: 100%;
   overflow-x: auto;
@@ -228,14 +229,14 @@ code {
   font-size: var(--text-sm);
 }
 
-.prose th, .prose td {
+.prose :is(th, td):not(.example *) {
   padding: var(--space-2) var(--space-3);
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
 }
 
-.prose th {
+.prose th:not(.example *) {
   font-weight: var(--weight-semibold);
   color: var(--foreground-muted);
   white-space: nowrap;
@@ -356,14 +357,11 @@ code {
 
 .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 85%, #000); }
 
+/* The library's Tag brings the pill shape; these are this site's colours and size. */
 .tag {
-  padding: 0.15rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-full);
   background: var(--surface-solid);
   color: var(--foreground);
   font-size: var(--text-xs);
-  cursor: pointer;
 }
 
 .tag[aria-pressed="true"] {
