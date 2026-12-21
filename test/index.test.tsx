@@ -10,7 +10,7 @@ describe("package entry", () => {
       "Stack", "Flex", "Grid", "Container", "Text", "Tag", "Button", "Input", "Image",
       "ErrorState", "Loader",
       "Section", "Card", "Collection", "Article", "Navigation", "Steps",
-      "StepItem", "Dropdown", "Pagination", "Modal",
+      "StepItem", "Dropdown", "Pagination", "Modal", "Table",
       "useSearch", "useFilter", "useSort", "usePagination", "useFetch", "useToggle",
       "Portal", "space",
     ]) {

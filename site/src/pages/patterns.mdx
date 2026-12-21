@@ -10,6 +10,8 @@ import PaginationDemo from "../demos/PaginationDemo";
 import paginationCode from "../demos/PaginationDemo.tsx?raw";
 import ModalDemo from "../demos/ModalDemo";
 import modalCode from "../demos/ModalDemo.tsx?raw";
+import TableDemo from "../demos/TableDemo";
+import tableCode from "../demos/TableDemo.tsx?raw";
 import TocDemo from "../demos/TocDemo";
 import tocDemoCode from "../demos/TocDemo.tsx?raw";
 
@@ -77,6 +79,52 @@ Its default look comes from `:where(.modal)`, which is a centred box up to 40rem
 backdrop. While it is open, the page behind it doesn't scroll. The padding is on the inner
 `.modal-content`, so a click on the padding doesn't count as a backdrop click. Any class of
 yours wins.
+
+## Table
+
+A data table. `columns` say what to show, and `rows` are your data. A cell shows its field's
+value; pass `render` for anything else, such as a link, a `Tag` or a button. The headings of
+`sortable` columns are buttons. Click once to sort, and again to reverse the order. Screen readers
+hear the order through `aria-sort`. Sorting uses the same comparison as [`useSort`](/intrinsic-ui/hooks):
+numbers, dates and text all sort correctly.
+
+When the table is wider than the page, it scrolls sideways inside its wrapper instead of stretching
+the page. With a caption, that wrapper is a labelled region you can also scroll with the keyboard.
+
+<Example code={tableCode}>
+  <TableDemo client:visible />
+</Example>
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `columns` | `TableColumn[]` | required | see below |
+| `rows` | `T[]` | required | |
+| `rowKey` | field name or `(row, i) => key` | required | |
+| `caption` | `ReactNode` | | shown above, names the table |
+| `empty` | `ReactNode` | | shown when there are no rows |
+| `defaultSort` | `{ key, direction }` | | uncontrolled |
+| `sort`, `onSortChange` | `{ key, direction }`, `(sort) => void` | | controlled |
+| `sortRows` | `boolean` | `true` | `false` when `rows` come already sorted, e.g. from a server |
+| `scrollLabel` | `string` | a string `caption` | name of the scroll region |
+| `className`, `wrapperClassName`, `style` | | | |
+
+Each column takes:
+- `key`: the field it shows and sorts by (a dotted key such as `author.name` works)
+- `header`
+- `render(row, i)`
+- `sortable`
+- `rowHeader`: the cell names its row, as a `<th scope="row">`
+- `align`: `"start" | "center" | "end"`
+- `width`
+- `className`
+
+Its default look comes from `:where(.table)`:
+- full width
+- collapsed borders
+- padded cells with a `--border-color` line between rows
+- numbers that line up
+
+Any class of yours wins. Only `align` and `width` are set inline, when you pass them.
 
 ## Pagination
 

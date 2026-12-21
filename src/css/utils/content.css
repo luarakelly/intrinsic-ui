@@ -38,3 +38,60 @@ a:where(.tag) {
   border-color: var(--accent, currentColor);
   background: color-mix(in srgb, var(--accent, currentColor) 15%, transparent);
 }
+
+/* ─── Table ───────────────────────────────────────────── */
+
+/* A table wider than the page scrolls sideways here instead of stretching the page. */
+:where(.table-scroll) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+:where(.table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.table) caption {
+  caption-side: top;
+  padding-block-end: var(--space-2);
+  text-align: start;
+}
+
+/* The reset's `th` rule (one element) would beat :where(.table th): these match it with the same
+   specificity, later in the cascade. A class of yours still wins. */
+:where(.table) th,
+:where(.table) td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-color);
+  text-align: start;
+  vertical-align: top;
+}
+
+:where(.table) thead th {
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+:where(.table) tbody th {
+  font-weight: inherit;
+}
+
+button:where(.table-sort) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:where(.table-sort-icon) {
+  opacity: 0.6;
+}
+
+td:where(.table-empty) {
+  text-align: center;
+}

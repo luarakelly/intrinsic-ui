@@ -62,6 +62,7 @@ export * from "./patterns/interactive/Dropdown";
 export * from "./patterns/interactive/Pagination";
 export * from "./patterns/interactive/TableOfContents";
 export * from "./patterns/interactive/Modal";
+export * from "./patterns/interactive/Table";
 
 /* ─── Hooks ──────────────────────────────────────────── */
 export * from "./patterns/hooks/useToggle";

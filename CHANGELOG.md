@@ -10,6 +10,13 @@
 - **Add:** `Tag`: a small label for a topic, status or technology, as a `span`, `li`, `a` or
   `button`. As a button it is a filter chip (`type="button"`, the selected look with
   `aria-pressed` or `aria-current`). Default look in `:where(.tag)` (`css/utils/content.css`).
+- **Add:** `Table`: a data table from `columns` and `rows`. Cells show their field (dates and
+  arrays formatted) or what `render` returns; `rowHeader` columns are `<th scope="row">`.
+  `sortable` columns sort from their heading (again to reverse), with `aria-sort`; uncontrolled
+  (`defaultSort`) or controlled (`sort`, `onSortChange`), and `sortRows={false}` for rows sorted
+  elsewhere. A wide table scrolls sideways in its wrapper, a keyboard-scrollable region when it
+  has a caption. `empty` shows when there are no rows. Default look in `:where(.table)`; only
+  `align` and `width` are inline.
 
 ## 0.3.1
 
