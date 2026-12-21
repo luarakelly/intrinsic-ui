@@ -10,6 +10,15 @@
 ========================================================= */
 
 
+/* ─── Hidden ─────────────────────────────────────────── */
+
+/* Flex, Stack and Grid set display inline, which would beat the browser's
+   [hidden] rule: keep the hidden attribute working on every component. */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none !important;
+}
+
+
 /* ─── Box sizing ─────────────────────────────────────── */
 
 *,

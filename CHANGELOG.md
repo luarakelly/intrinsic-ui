@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Fix:** the `hidden` attribute hides `Stack`, `Flex`, `Grid` and everything built on them.
+  Their inline `display` used to win over the browser's `[hidden]` rule.
 - **Add:** margin utilities on the spacing scale: `.m-*`, `.mx-*`, `.my-*`, `.mt-*`, `.mr-*`,
   `.mb-*`, `.ml-*` (`0`–`9`). Before, only `.mx-auto` / `.my-auto` existed, so classes like `mt-4`
   silently did nothing.
