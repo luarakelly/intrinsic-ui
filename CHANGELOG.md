@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Add:** `MenuSheet`: a menu button and the sheet it opens, a panel that unfolds under the
+  element it hangs from (such as the header) across its whole width, for a site's links on small
+  screens. The button has `aria-expanded`, and its name and icon change. It closes with the
+  button, Escape (focus returns to the button), a press or the focus outside, or a followed link;
+  pass the header as `within` so its other buttons don't close it. Closed, the sheet is `inert`.
+  Controlled (`open`, `onOpenChange`) or not (`defaultOpen`). Default look in
+  `:where(.menu-button)` and `:where(.menu-sheet)` (`css/utils/overlays.css`).
+
 ## 0.4.0
 
 - **Add:** `Modal`: an overlay that shows any children on top of the page. It is the native

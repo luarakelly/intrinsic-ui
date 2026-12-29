@@ -1,5 +1,5 @@
 /* overlays.css
-   Default look for Modal. Zero specificity (:where), so any class of yours wins. No font is set:
+   Default look for Modal and MenuSheet. Zero specificity (:where), so any class of yours wins. No font is set:
    the content inherits the page's font. The dialog itself has no padding, so a click on the
    backdrop is the only click that lands on it; the padding is on .modal-content.
    The reset's `dialog` rule (one element) would beat :where(.modal): dialog:where(.modal) matches
@@ -33,4 +33,60 @@ dialog:where(.modal)::backdrop {
 /* The page behind an open modal does not scroll. */
 :where(html:has(.modal[open])) {
   overflow: hidden;
+}
+
+/* MenuSheet: the button and the sheet it opens. The sheet sits under its nearest positioned
+   ancestor (the header it hangs from), across its whole width, and unfolds downwards: its one grid
+   row grows from 0fr to 1fr. Closed, it is hidden from sight, and the component makes it inert.
+   The content scrolls if it is taller than the screen. A class of yours wins. */
+
+:where(.menu-button) {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:where(.menu-sheet) {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  background: var(--surface-solid, Canvas);
+  color: var(--foreground, CanvasText);
+  transition:
+    grid-template-rows var(--duration-slow) var(--ease-out),
+    visibility 0s var(--duration-slow);
+}
+
+:where(.menu-sheet[data-open]) {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  box-shadow: var(--shadow-xl);
+  transition:
+    grid-template-rows var(--duration-slow) var(--ease-out),
+    visibility 0s;
+}
+
+:where(.menu-sheet-content) {
+  min-height: 0;
+  max-height: calc(100svh - var(--menu-sheet-top, 4rem));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.menu-sheet) {
+    transition: none;
+  }
 }
