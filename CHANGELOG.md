@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
 - **Add:** `MenuSheet`: a menu button and the sheet it opens, a panel that unfolds under the
   element it hangs from (such as the header) across its whole width, for a site's links on small
