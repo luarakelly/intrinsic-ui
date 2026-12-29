@@ -144,7 +144,8 @@ The only layer that may own state.
 
 - **Static:** `StepItem`, a single step in a timeline or roadmap
 - **Interactive:** `Dropdown` (handles click-outside and Escape), `FloatingCore`, `Pagination`,
-  `TableOfContents`, `Modal` (an overlay for any content, on the native `<dialog>`), `Table`
+  `TableOfContents`, `Modal` (an overlay for any content, on the native `<dialog>`), `MenuSheet`
+  (a menu button and the sheet it unfolds under the header), `Table`
   (a data table with sortable columns that scrolls sideways when too wide)
 - **Hooks:**
   - `useSearch`: fuzzy search over a keyed dataset

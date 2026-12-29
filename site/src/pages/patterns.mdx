@@ -10,6 +10,8 @@ import PaginationDemo from "../demos/PaginationDemo";
 import paginationCode from "../demos/PaginationDemo.tsx?raw";
 import ModalDemo from "../demos/ModalDemo";
 import modalCode from "../demos/ModalDemo.tsx?raw";
+import MenuSheetDemo from "../demos/MenuSheetDemo";
+import menuSheetCode from "../demos/MenuSheetDemo.tsx?raw";
 import TableDemo from "../demos/TableDemo";
 import tableCode from "../demos/TableDemo.tsx?raw";
 import TocDemo from "../demos/TocDemo";
@@ -81,6 +83,45 @@ Its default look comes from `:where(.modal)`, which is a centred box up to 40rem
 backdrop. While it is open, the page behind it doesn't scroll. The padding is on the inner
 `.modal-content`, so a click on the padding doesn't count as a backdrop click. Any class of
 yours wins.
+
+## MenuSheet
+
+A menu button and the sheet it opens: a panel that unfolds under the element it hangs from, across
+its whole width. Use it for a site's links on small screens. The button says whether the sheet is
+open: `aria-expanded` changes, and so do its name and its icon (three bars, then a cross).
+
+The sheet closes when:
+- the button is pressed again
+- Escape is pressed (focus goes back to the button)
+- something outside is pressed, or the focus moves on into the page
+- a link inside it is followed
+
+While closed, it is `inert`, so Tab skips its links. Pass the header as `within`, so its other
+buttons (a theme toggle, say) can be used without closing the sheet.
+
+It knows nothing about screen sizes: hide it with a class of yours where the links show in other
+ways.
+
+<Example code={menuSheetCode}>
+  <MenuSheetDemo client:visible />
+</Example>
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` or `(close) => ReactNode` | | the sheet's content |
+| `within` | `RefObject<HTMLElement>` | | the element it hangs from; presses and focus there don't close it |
+| `open`, `onOpenChange` | `boolean`, `(open) => void` | | controlled mode |
+| `defaultOpen` | `boolean` | `false` | uncontrolled initial state |
+| `openLabel`, `closeLabel` | `string` | `"Open menu"`, `"Close menu"` | the button's name |
+| `icon`, `closeIcon` | `ReactNode` | bars, cross | what the button shows |
+| `closeOnNavigate` | `boolean` | `true` | close when a link inside is followed |
+| `buttonClassName` | `string` | | |
+| `className`, `style`, `id`, `aria-*` | | | on the sheet |
+
+Its default look comes from `:where(.menu-button)` and `:where(.menu-sheet)`. The sheet sits under
+its nearest positioned ancestor, so give the header `position: relative` or `sticky`. It unfolds
+downwards, and its content (`.menu-sheet-content`) scrolls when it is taller than the screen. Set
+`--menu-sheet-top` to the header's height for that limit. Any class of yours wins.
 
 ## Table
 
