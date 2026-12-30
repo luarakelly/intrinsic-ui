@@ -11,7 +11,7 @@
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/react": "^7.1.10",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "react": "^19.2.6",
     "react-dom": "^19.2.6"
   },
